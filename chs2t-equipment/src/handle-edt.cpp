@@ -40,13 +40,12 @@ void HandleEDT::preStep(state_vector_t &Y, double t)
     {
         int edt_pos = static_cast<int>(std::lround(iocontrols->getValue(iocontrol_cab, 334)));
         pos_ref = edt_pos;
+        motionTimer.step(t, 0.1);
     }
     else if (pressed_keys)
     {
         stepKeysControl(t, _dt);
     }
-
-    motionTimer.step(t, _dt);
 
     switch (pos)
     {
