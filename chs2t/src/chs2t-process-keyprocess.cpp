@@ -4,6 +4,8 @@
 #include    <brake-crane.h>
 #include    <loco-crane.h>
 
+#include    <handle-edt.h>
+
 #include    <cmath>
 
 //------------------------------------------------------------------------------
@@ -95,11 +97,43 @@ void CHS2T::keyProcess(const simulator_time_t& t, const double& dt)
 
         sw_panel[cab_idx].step(t.simulation_seconds, dt);
 
-        button_svistok[cab_idx].step();
-        button_tifon[cab_idx].step();
-        button_sand[cab_idx].step();
-        button_loco_release[cab_idx].step();
-        button_sbros_cpc[cab_idx].step();
+        // Кнопки через IOController
+        auto applyButton = [&](TriggerControl &btn, uint16_t io_id)
+        {
+            if (vc_inputs.contains(cab_idx, io_id))
+            {
+                if (vc_inputs.getBool(cab_idx, io_id))
+                    btn.set();
+                else
+                    btn.reset();
+            }
+            else
+                btn.step();
+        };
+
+        applyButton(button_svistok[cab_idx], IO_SVISTOK);
+        applyButton(button_tifon[cab_idx], IO_TIFON);
+        applyButton(button_sand[cab_idx], IO_SAND);
+        applyButton(button_loco_release[cab_idx], IO_LOCO_RELEASE);
+        applyButton(button_sbros_cpc[cab_idx], IO_SBROS_CPC);
+
+        // EDT через IOController
+        if (vc_inputs.contains(cab_idx, IO_EDT_BRAKE) || vc_inputs.contains(cab_idx, IO_EDT_RELEASE))
+        {
+            bool brake  = vc_inputs.getBool(cab_idx, IO_EDT_BRAKE);
+            bool release = vc_inputs.getBool(cab_idx, IO_EDT_RELEASE);
+
+            if (brake)
+                handleEDT[cab_idx]->setExternalPos(HandleEDT::POS_BRAKE);
+            else if (release)
+                handleEDT[cab_idx]->setExternalPos(HandleEDT::POS_RELEASE);
+            else
+                handleEDT[cab_idx]->setExternalPos(HandleEDT::POS_HOLD);
+        }
+        else
+        {
+            handleEDT[cab_idx]->setControl(&pressed_keys_by_cabine[cab_idx]);
+        }
 
         // Ключ ЭПК
         if (vc_inputs.contains(cab_idx, IO_EPK_KEY_TURN))
@@ -112,28 +146,41 @@ void CHS2T::keyProcess(const simulator_time_t& t, const double& dt)
             epk[cab_idx]->insertKey(vc_inputs.getBool(cab_idx, IO_EPK_KEY_PRESENCE));
         }
 
-        // Нажатие РБС
-        // Если активна РБС на внешнем пульте
-        // TODO // перенести freejoy во вьювер, его команды передавать по сети,
-        // TODO // и также указывая индекс кабины
+        // РБС — внешний пульт имеет приоритет над IOController
         if (control_signals.analogSignal[CS_RBS].is_active)
         {
-            // реагируем на состояние РБС на внешнем пульте
             if (static_cast<bool>(control_signals.analogSignal[CS_RBS].cur_value))
                 rb[cab_idx][RBS].set();
             else
                 rb[cab_idx][RBS].reset();
         }
-        else // иначе
+        else
         {
-            // обрабатываем клавиши
-            rb[cab_idx][RBS].step();
+            applyButton(rb[cab_idx][RBS], IO_RBS);
         }
-        rb[cab_idx][RB1].step();
-        rb[cab_idx][RBP].step();
+        applyButton(rb[cab_idx][RB1], IO_RB1);
+        applyButton(rb[cab_idx][RBP], IO_RBP);
 
-        autopilot_switcher[cab_idx].step();
+        // Маневровый режим через IOController
+        if (vc_inputs.contains(cab_idx, IO_SHUNTING_MODE))
+        {
+            if (vc_inputs.getBool(cab_idx, IO_SHUNTING_MODE))
+                shunting_mode_switcher[cab_idx].set();
+            else
+                shunting_mode_switcher[cab_idx].reset();
+        }
+        else
+            shunting_mode_switcher[cab_idx].step();
 
-        shunting_mode_switcher[cab_idx].step();
+        // Автопилот через IOController
+        if (vc_inputs.contains(cab_idx, IO_AUTOPILOT))
+        {
+            if (vc_inputs.getBool(cab_idx, IO_AUTOPILOT))
+                autopilot_switcher[cab_idx].set();
+            else
+                autopilot_switcher[cab_idx].reset();
+        }
+        else
+            autopilot_switcher[cab_idx].step();
     }
 }

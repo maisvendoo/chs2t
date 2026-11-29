@@ -583,7 +583,20 @@ private:
         IO_AUTOSTART = 315,
         IO_AUTOSTOP  = 316,
         IO_EPK_KEY_TURN     = 322,
-        IO_EPK_KEY_PRESENCE = 323
+        IO_EPK_KEY_PRESENCE = 323,
+
+        IO_SVISTOK       = 324,
+        IO_TIFON         = 325,
+        IO_SAND          = 326,
+        IO_LOCO_RELEASE  = 327,
+        IO_SBROS_CPC     = 328,
+        IO_RBS           = 329,
+        IO_RB1           = 330,
+        IO_RBP           = 331,
+        IO_SHUNTING_MODE = 332,
+        IO_AUTOPILOT     = 333,
+        IO_EDT_BRAKE     = 334,
+        IO_EDT_RELEASE   = 335
     };
 
 private slots:

@@ -45,8 +45,6 @@ void CHS2T::initBrakesControl(const QString& modules_dir, const QString& custom_
         // Рукоятка задатчика тормозного усилия
         handleEDT[cab_idx] = new HandleEDT();
         handleEDT[cab_idx]->read_config("handle-edt", custom_cfg_dir);
-        handleEDT[cab_idx]->setBrakeKey(KEY_Period);
-        handleEDT[cab_idx]->setReleaseKey(KEY_Comma);
     }
 
     // Электропневматический вентиль экстренного торможения

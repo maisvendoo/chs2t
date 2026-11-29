@@ -106,71 +106,8 @@ void CHS2T::initControl(const QString &modules_dir, const QString &custom_cfg_di
         sw_panel[cab_idx].setControl(&pressed_keys_by_cabine[cab_idx]/*, (cab_idx == CAB1) ? &control_signals : nullptr*/);
         sw_panel[cab_idx].setIOControl(&vc_inputs, cab_idx);
 
-        // Рукоятка задатчика тормозного усилия
-        handleEDT[cab_idx]->setControl(&pressed_keys_by_cabine[cab_idx]/*, (cab_idx == CAB1) ? &control_signals : nullptr*/);
-
         // Тифон, свисток
         horn[cab_idx]->setControl(&pressed_keys_by_cabine[cab_idx]);
-
-        // Кнопка "Свисток"
-        button_svistok[cab_idx].setKeySymbolOn(KEY_Space);
-        button_svistok[cab_idx].setKeyModifierOn(ANY_MODIFIERS);
-        button_svistok[cab_idx].setKeySymbolOff(KEY_Undefined);
-        button_svistok[cab_idx].setKeyModifierOff(KEY_Undefined);
-        button_svistok[cab_idx].setControl(&pressed_keys_by_cabine[cab_idx]);
-
-        // Кнопка "Тифон"
-        button_tifon[cab_idx].setKeySymbolOn(KEY_B);
-        button_tifon[cab_idx].setKeyModifierOn(ANY_MODIFIERS);
-        button_tifon[cab_idx].setKeySymbolOff(KEY_Undefined);
-        button_tifon[cab_idx].setKeyModifierOff(KEY_Undefined);
-        button_tifon[cab_idx].setControl(&pressed_keys_by_cabine[cab_idx]);
-
-        // Кнопка "Песок"
-        button_sand[cab_idx].setKeySymbolOn(KEY_Delete);
-        button_sand[cab_idx].setKeyModifierOn(ANY_MODIFIERS);
-        button_sand[cab_idx].setKeySymbolOff(KEY_Undefined);
-        button_sand[cab_idx].setKeyModifierOff(KEY_Undefined);
-        button_sand[cab_idx].setControl(&pressed_keys_by_cabine[cab_idx]);
-
-        // Кнопка "Отпуск электровоза"
-        button_loco_release[cab_idx].setKeySymbolOn(KEY_Slash);
-        button_loco_release[cab_idx].setKeyModifierOn(ANY_MODIFIERS);
-        button_loco_release[cab_idx].setKeySymbolOff(KEY_Undefined);
-        button_loco_release[cab_idx].setKeyModifierOff(KEY_Undefined);
-        button_loco_release[cab_idx].setControl(&pressed_keys_by_cabine[cab_idx]);
-
-        // Кнопка "Сброс СП-С"
-        button_sbros_cpc[cab_idx].setKeySymbolOn(KEY_R);
-        button_sbros_cpc[cab_idx].setKeyModifierOn(ANY_MODIFIERS);
-        button_sbros_cpc[cab_idx].setKeySymbolOff(KEY_Undefined);
-        button_sbros_cpc[cab_idx].setKeyModifierOff(KEY_Undefined);
-        button_sbros_cpc[cab_idx].setControl(&pressed_keys_by_cabine[cab_idx]);
-
-        // Триггеры рукояток бдительности
-        rb[cab_idx][RBS].setKeySymbolOn(KEY_M);
-        rb[cab_idx][RBS].setKeyModifierOn(ANY_MODIFIERS);
-        rb[cab_idx][RBS].setKeySymbolOff(KEY_Undefined);
-        rb[cab_idx][RBS].setKeyModifierOff(KEY_Undefined);
-        rb[cab_idx][RBS].setControl(&pressed_keys_by_cabine[cab_idx]);
-
-        rb[cab_idx][RB1].setKeySymbolOn(KEY_Z);
-        rb[cab_idx][RB1].setKeyModifierOn(ANY_MODIFIERS);
-        rb[cab_idx][RB1].setKeySymbolOff(KEY_Undefined);
-        rb[cab_idx][RB1].setKeyModifierOff(KEY_Undefined);
-        rb[cab_idx][RB1].setControl(&pressed_keys_by_cabine[cab_idx]);
-
-        rb[cab_idx][RBP].setKeySymbolOn(KEY_Tilde);
-        rb[cab_idx][RBP].setKeyModifierOn(ANY_MODIFIERS);
-        rb[cab_idx][RBP].setKeySymbolOff(KEY_Undefined);
-        rb[cab_idx][RBP].setKeyModifierOff(KEY_Undefined);
-        rb[cab_idx][RBP].setControl(&pressed_keys_by_cabine[cab_idx]);
-
-        shunting_mode_switcher[cab_idx].setKeySymbolOn(KEY_Tilde);
-        shunting_mode_switcher[cab_idx].setKeyModifierOn(MODIFIER_OnlyShift);
-        shunting_mode_switcher[cab_idx].setKeySymbolOff(KEY_Tilde);
-        shunting_mode_switcher[cab_idx].setKeyModifierOff(MODIFIER_OnlyControl);
-        shunting_mode_switcher[cab_idx].setControl(&pressed_keys_by_cabine[cab_idx]);
     }
 
     // Первоначально ключ панели переключателей вставлен в первой кабине

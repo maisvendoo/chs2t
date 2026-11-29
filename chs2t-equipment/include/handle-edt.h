@@ -22,9 +22,18 @@ public:
 
     ~HandleEDT();    
 
+    enum
+    {
+        POS_RELEASE = 0,
+        POS_HOLD = 1,
+        POS_BRAKE = 2
+    };
+
     void setBrakeKey(int key) { brakeKey = key; }
 
     void setReleaseKey(int key) { releaseKey = key; }
+
+    void setExternalPos(int target_pos) { external_pos = target_pos; has_external = true; }
 
     float getHandlePos() const { return static_cast<float>(pos) / 2.0f; }
 
@@ -42,12 +51,9 @@ private:
 
     double control_signal;
 
-    enum
-    {
-        POS_RELEASE = 0,
-        POS_HOLD = 1,
-        POS_BRAKE = 2
-    };
+    bool has_external = false;
+
+    int external_pos = POS_HOLD;
 
     enum
     {

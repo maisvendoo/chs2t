@@ -438,4 +438,160 @@
 		<KeyModOnName>Alt</KeyModOnName>
 	</Control>
 
+<!-- ================= КНОПКИ ================= -->
+
+	<!-- Свисток -->
+	<Control>
+		<ID>324</ID>
+		<Name>Свисток</Name>
+		<Description>Подача свистка</Description>
+		<Type>Button</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_Space</KeyName>
+		<ObjectNameCab1>Cab1_shtur_Svistok</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_shtur_Svistok</ObjectNameCab2>
+	</Control>
+
+	<!-- Тифон -->
+	<Control>
+		<ID>325</ID>
+		<Name>Тифон</Name>
+		<Description>Подача тифона</Description>
+		<Type>Button</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_B</KeyName>
+		<ObjectNameCab1>Cab1_pedal_tifon</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_pedal_tifon</ObjectNameCab2>
+	</Control>
+
+	<!-- Песок -->
+	<Control>
+		<ID>326</ID>
+		<Name>Песок</Name>
+		<Description>Подача песка</Description>
+		<Type>Button</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_Delete</KeyName>
+		<ObjectNameCab1>Cab1_pedal_sand</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_pedal_sand</ObjectNameCab2>
+	</Control>
+
+	<!-- Отпуск тормозов -->
+	<Control>
+		<ID>327</ID>
+		<Name>Отпуск тормозов</Name>
+		<Description>Отпуск тормозов электровоза</Description>
+		<Type>Button</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_Slash</KeyName>
+		<ObjectNameCab1>Cab1_button_loco_release</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_button_loco_release</ObjectNameCab2>
+	</Control>
+
+	<!-- Сброс ЦПС -->
+	<Control>
+		<ID>328</ID>
+		<Name>Сброс ЦПС</Name>
+		<Description>Сброс цепи последовательного соединения</Description>
+		<Type>Button</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_R</KeyName>
+		<ObjectNameCab1>Cab1_sbros_cpc</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_sbros_cpc</ObjectNameCab2>
+	</Control>
+
+	<!-- РБС -->
+	<Control>
+		<ID>329</ID>
+		<Name>РБС</Name>
+		<Description>Рукоятка бдительности с кнопкой РБС</Description>
+		<Type>Button</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_M</KeyName>
+		<ObjectNameCab1>Cab1_RBS</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_RBS</ObjectNameCab2>
+	</Control>
+
+	<!-- РБ1 -->
+	<Control>
+		<ID>330</ID>
+		<Name>РБ1</Name>
+		<Description>Рукоятка бдительности (РБ)</Description>
+		<Type>Button</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_Z</KeyName>
+		<ObjectNameCab1>Cab1_RB1</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_RB1</ObjectNameCab2>
+	</Control>
+
+	<!-- РБП (без 3D-объекта) -->
+	<Control>
+		<ID>331</ID>
+		<Name>РБП</Name>
+		<Description>Рукоятка бдительности помощника</Description>
+		<Type>Button</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_Tilde</KeyName>
+	</Control>
+
+	<!-- ================= ПЕРЕКЛЮЧАТЕЛИ ================= -->
+
+	<!-- Маневровый режим (без 3D-объекта) -->
+	<Control>
+		<ID>332</ID>
+		<Name>Маневровый режим</Name>
+		<Description>Включение/отключение маневрового режима</Description>
+		<Type>Toggle</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_Tilde</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+	</Control>
+
+	<!-- Автопилот -->
+	<Control>
+		<ID>333</ID>
+		<Name>Автопилот</Name>
+		<Description>Включение/отключение автопилота</Description>
+		<Type>Toggle</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_F</KeyName>
+		<KeyModOnName>Alt</KeyModOnName>
+		<KeyModOffName>Alt</KeyModOffName>
+	</Control>
+
+	<!-- ================= ЭДТ (рукоятка задатчика) ================= -->
+
+	<!-- EDT: торможение (без 3D-объекта) -->
+	<Control>
+		<ID>334</ID>
+		<Name>ЭДТ: торможение</Name>
+		<Description>Задатчик тормозного усилия ЭДТ в положение Торможение</Description>
+		<Type>Button</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_Period</KeyName>
+	</Control>
+
+	<!-- EDT: отпуск (без 3D-объекта) -->
+	<Control>
+		<ID>335</ID>
+		<Name>ЭДТ: отпуск</Name>
+		<Description>Задатчик тормозного усилия ЭДТ в положение Отпуск</Description>
+		<Type>Button</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_Comma</KeyName>
+	</Control>
+
 </Config>

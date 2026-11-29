@@ -35,6 +35,12 @@ void HandleEDT::preStep(state_vector_t &Y, double t)
     (void) Y;
     (void) t;
 
+    if (has_external)
+    {
+        pos_ref = external_pos;
+        has_external = false;
+    }
+
     switch (pos)
     {
     case POS_RELEASE:
