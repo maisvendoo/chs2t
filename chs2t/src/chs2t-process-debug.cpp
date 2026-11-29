@@ -1,4 +1,6 @@
-#include "chs2t.h"
+#include    "chs2t.h"
+
+#include    <handle-edt.h>
 
 #include    "alsn-ukbm.h"
 #include    "generator.h"
@@ -131,6 +133,7 @@ void CHS2T::debugPrint(const simulator_time_t& t, const double& dt)
                     .arg(motor->getI56() - abs(generator->getIa()), 6, 'f', 1);
 
     DebugMsg += QString("  |  ");
+    DebugMsg += QString("EDT:%1|").arg(handleEDT[CAB1]->getHandlePos(), 4, 'f', 2);
     DebugMsg += QString("%1%2%3-%4-coupl-%5-%6%7%8")
                     .arg(coupling_fwd->isLinked() ? "=" : " ")
                     .arg(coupling_fwd->isCoupled() ? "=" : " ")
