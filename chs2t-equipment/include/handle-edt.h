@@ -11,8 +11,6 @@
 #include    "device.h"
 #include    "timer.h"
 
-class VehiclesControlSignalsContainer;
-
 //------------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------------
@@ -24,18 +22,9 @@ public:
 
     ~HandleEDT();    
 
-    enum
-    {
-        POS_RELEASE = 0,
-        POS_HOLD = 1,
-        POS_BRAKE = 2
-    };
-
     void setBrakeKey(int key) { brakeKey = key; }
 
     void setReleaseKey(int key) { releaseKey = key; }
-
-    void setIOControl(const VehiclesControlSignalsContainer *inputs, size_t cab_idx);
 
     float getHandlePos() const { return static_cast<float>(pos) / 2.0f; }
 
@@ -53,11 +42,12 @@ private:
 
     double control_signal;
 
-    double _dt = 0.0;
-
-    const VehiclesControlSignalsContainer *iocontrols = nullptr;
-
-    size_t iocontrol_cab = 0;
+    enum
+    {
+        POS_RELEASE = 0,
+        POS_HOLD = 1,
+        POS_BRAKE = 2
+    };
 
     enum
     {
