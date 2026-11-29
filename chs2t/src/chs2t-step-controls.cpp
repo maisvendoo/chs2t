@@ -3,6 +3,8 @@
 #include    <automatic-train-stop.h>
 #include    <brake-crane.h>
 #include    <loco-crane.h>
+#include    <pneumo-shutoff-valve.h>
+#include    <pneumo-combine-crane.h>
 
 #include    <handle-edt.h>
 
@@ -146,6 +148,19 @@ void CHS2T::stepControls(const double& t, const double& dt)
         if (vc_inputs.contains(cab_idx, IO_EDT_HANDLE))
         {
             handleEDT[cab_idx]->setPosition(static_cast<int>(std::lround(vc_inputs.getValue(cab_idx, IO_EDT_HANDLE))));
+        }
+
+        if (vc_inputs.contains(cab_idx, IO_SHUTOFF_CRANE))
+        {
+            if (vc_inputs.getBool(cab_idx, IO_SHUTOFF_CRANE))
+                shutoff_crane[cab_idx]->open();
+            else
+                shutoff_crane[cab_idx]->close();
+        }
+
+        if (vc_inputs.contains(cab_idx, IO_COMBINE_CRANE))
+        {
+            combine_crane[cab_idx]->setCombineCranePosition(static_cast<int>(std::lround(vc_inputs.getValue(cab_idx, IO_COMBINE_CRANE))));
         }
     }
 }

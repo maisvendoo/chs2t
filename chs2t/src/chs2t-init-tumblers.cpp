@@ -85,15 +85,11 @@ void CHS2T::initControl(const QString &modules_dir, const QString &custom_cfg_di
 
     for (auto cab_idx : {CAB1, CAB2})
     {
-        // Разобщительный кран питательной магистрали к кранам машиниста
-        shutoff_crane[cab_idx]->setKeySymbolOpen(KEY_BackSpace);
-        shutoff_crane[cab_idx]->setKeyModifierOpen(MODIFIER_OnlyAlt);
-        shutoff_crane[cab_idx]->setKeySymbolClose(KEY_BackSpace);
-        shutoff_crane[cab_idx]->setKeyModifierClose(MODIFIER_OnlyAlt);
-        shutoff_crane[cab_idx]->setControl(&pressed_keys_by_cabine[cab_idx]);
+        // Разобщительный кран: только IOController (alt+BackSpace задаётся в XML ID 335)
+        shutoff_crane[cab_idx]->setControl(nullptr);
 
-        // Комбинированный кран усл.№114
-        combine_crane[cab_idx]->setControl(&pressed_keys_by_cabine[cab_idx]);
+        // Комбинированный кран: только IOController (кл. заданы в XML ID 336)
+        combine_crane[cab_idx]->setControl(nullptr);
 
         // Электропневматический клапан автостопа
         epk[cab_idx]->setControl(&pressed_keys_by_cabine[cab_idx]);

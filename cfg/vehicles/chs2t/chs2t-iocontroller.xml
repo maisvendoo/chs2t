@@ -397,7 +397,7 @@
 		<MaxValue>1.0</MaxValue>
 		<Speed>1.0</Speed>
 		<value1>1.0</value1>
-		<value2>1.0</value2>
+		<value2>0.0</value2>
 		<KeyNameInc>KEY_Rightbracket</KeyNameInc>
 		<KeyNameDec>KEY_Leftbracket</KeyNameDec>
 		<IncButtonName>RIGHT_BUTTON</IncButtonName>
@@ -586,6 +586,45 @@
 		<PositionsNames>Отпуск,Перекрыша,Торможение</PositionsNames>
 		<ObjectNameCab1>Cab1_handle_RT</ObjectNameCab1>
 		<ObjectNameCab2>Cab2_handle_RT</ObjectNameCab2>
+	</Control>
+
+<!-- ================= КРАНЫ ПИТАНИЯ ================= -->
+
+	<!-- Разобщительный кран -->
+	<Control>
+		<ID>335</ID>
+		<Name>Разобщительный кран</Name>
+		<Description>Перекрытие питательной магистрали к кранам машиниста</Description>
+		<Type>Toggle</Type>
+		<value1>1.0</value1>
+		<value2>1.0</value2>
+		<KeyName>KEY_BackSpace</KeyName>
+		<KeyModOnName>Alt</KeyModOnName>
+		<KeyModOffName>Alt</KeyModOffName>
+		<ObjectNameCab1>Cab1_Kran_shutoff</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_Kran_shutoff</ObjectNameCab2>
+	</Control>
+
+	<!-- Комбинированный кран -->
+	<Control>
+		<ID>336</ID>
+		<Name>Комбинированный кран</Name>
+		<Description>Управление комбинированным краном</Description>
+		<Type>Switcher</Type>
+		<NumPositions>3</NumPositions>
+		<MinValue>-1</MinValue>
+		<MaxValue>1</MaxValue>
+		<value1>0</value1>
+		<value2>-1</value2>
+		<KeyNameInc>KEY_BackSpace</KeyNameInc>
+		<KeyModIncName>Shift</KeyModIncName>
+		<KeyNameDec>KEY_BackSpace</KeyNameDec>
+		<KeyModDecName>Ctrl</KeyModDecName>
+		<IncButtonName>RIGHT_BUTTON</IncButtonName>
+		<DecButtonName>LEFT_BUTTON</DecButtonName>
+		<PositionsNames>Двойная тяга,Поездное,ЭТ</PositionsNames>
+		<ObjectNameCab1>Cab1_Kran_combine</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_Kran_combine</ObjectNameCab2>
 	</Control>
 
 </Config>
