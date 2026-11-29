@@ -595,8 +595,7 @@ private:
         IO_RBP           = 331,
         IO_SHUNTING_MODE = 332,
         IO_AUTOPILOT     = 333,
-        IO_EDT_BRAKE     = 334,
-        IO_EDT_RELEASE   = 335
+        IO_EDT_HANDLE    = 334
     };
 
 private slots:

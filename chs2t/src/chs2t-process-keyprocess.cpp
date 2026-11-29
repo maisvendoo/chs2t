@@ -118,17 +118,10 @@ void CHS2T::keyProcess(const simulator_time_t& t, const double& dt)
         applyButton(button_sbros_cpc[cab_idx], IO_SBROS_CPC);
 
         // EDT через IOController
-        if (vc_inputs.contains(cab_idx, IO_EDT_BRAKE) || vc_inputs.contains(cab_idx, IO_EDT_RELEASE))
+        if (vc_inputs.contains(cab_idx, IO_EDT_HANDLE))
         {
-            bool brake  = vc_inputs.getBool(cab_idx, IO_EDT_BRAKE);
-            bool release = vc_inputs.getBool(cab_idx, IO_EDT_RELEASE);
-
-            if (brake)
-                handleEDT[cab_idx]->setExternalPos(HandleEDT::POS_BRAKE);
-            else if (release)
-                handleEDT[cab_idx]->setExternalPos(HandleEDT::POS_RELEASE);
-            else
-                handleEDT[cab_idx]->setExternalPos(HandleEDT::POS_HOLD);
+            int edt_pos = static_cast<int>(std::lround(vc_inputs.getValue(cab_idx, IO_EDT_HANDLE)));
+            handleEDT[cab_idx]->setExternalPos(edt_pos);
         }
         else
         {
