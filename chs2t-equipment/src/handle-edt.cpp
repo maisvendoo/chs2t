@@ -106,6 +106,9 @@ void HandleEDT::setIOControl(const VehiclesControlSignalsContainer *inputs, size
 //------------------------------------------------------------------------------
 void HandleEDT::stepKeysControl(double t, double dt)
 {
+    if (iocontrols && iocontrols->contains(iocontrol_cab, 334))
+        return;
+
     _dt = dt;
 
     if (getKeyState(pressed_keys, brakeKey))
