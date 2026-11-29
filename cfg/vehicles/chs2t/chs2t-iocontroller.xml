@@ -567,4 +567,25 @@
 
 	<!-- ================= ЭДТ (рукоятка задатчика) ================= -->
 
+<!-- EDT: рукоятка задатчика -->
+	<Control>
+		<ID>334</ID>
+		<Name>Рукоятка ЭДТ</Name>
+		<Description>Задатчик тормозного усилия реостатного тормоза</Description>
+		<Type>Switcher</Type>
+		<NumPositions>3</NumPositions>
+		<MinValue>0</MinValue>
+		<MaxValue>2</MaxValue>
+		<SpringReturnHigh>2</SpringReturnHigh>
+		<value1>0</value1>
+		<value2>0</value2>
+		<KeyNameInc>KEY_Period</KeyNameInc>
+		<KeyNameDec>KEY_Comma</KeyNameDec>
+		<IncButtonName>RIGHT_BUTTON</IncButtonName>
+		<DecButtonName>LEFT_BUTTON</DecButtonName>
+		<PositionsNames>Отпуск,Перекрыша,Торможение</PositionsNames>
+		<ObjectNameCab1>Cab1_handle_RT</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_handle_RT</ObjectNameCab2>
+	</Control>
+
 </Config>

@@ -142,5 +142,10 @@ void CHS2T::stepControls(const double& t, const double& dt)
         }
         else
             autopilot_switcher[cab_idx].step();
+
+        if (vc_inputs.contains(cab_idx, IO_EDT_HANDLE))
+        {
+            handleEDT[cab_idx]->setPosition(static_cast<int>(std::lround(vc_inputs.getValue(cab_idx, IO_EDT_HANDLE))));
+        }
     }
 }

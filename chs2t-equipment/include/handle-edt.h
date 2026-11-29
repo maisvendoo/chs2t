@@ -30,6 +30,8 @@ public:
 
     double getControlSignal() const { return control_signal; }
 
+    void setPosition(int p) { pos = p; pos_ref = p; }
+
 private:
 
     int brakeKey;
