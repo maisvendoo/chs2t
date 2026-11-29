@@ -95,11 +95,74 @@ void CHS2T::keyProcess(const simulator_time_t& t, const double& dt)
             loco_crane[cab_idx]->setControl(&pressed_keys_by_cabine[cab_idx]);
         }
 
-        // Обработка устройств с внешним управлением
-        // (краны, переключатели, кнопки, РБ и т.д.)
-        // IOController доставляет сигналы через vc_inputs,
-        // устройства сами читают их в preStep()/stepExternalControl().
-        // Внешний пульт (control_signals) имеет приоритет над IOController
-        // для кранов и РБС.
+        sw_panel[cab_idx].step(t.simulation_seconds, dt);
+
+        // Кнопки через IOController
+        auto applyButton = [&](TriggerControl &btn, uint16_t io_id)
+        {
+            if (vc_inputs.contains(cab_idx, io_id))
+            {
+                if (vc_inputs.getBool(cab_idx, io_id))
+                    btn.set();
+                else
+                    btn.reset();
+            }
+            else
+                btn.step();
+        };
+
+        applyButton(button_svistok[cab_idx], IO_SVISTOK);
+        applyButton(button_tifon[cab_idx], IO_TIFON);
+        applyButton(button_sand[cab_idx], IO_SAND);
+        applyButton(button_loco_release[cab_idx], IO_LOCO_RELEASE);
+        applyButton(button_sbros_cpc[cab_idx], IO_SBROS_CPC);
+
+        // Ключ ЭПК
+        if (vc_inputs.contains(cab_idx, IO_EPK_KEY_TURN))
+        {
+            epk[cab_idx]->setKeyOn(vc_inputs.getBool(cab_idx, IO_EPK_KEY_TURN));
+        }
+
+        if (vc_inputs.contains(cab_idx, IO_EPK_KEY_PRESENCE))
+        {
+            epk[cab_idx]->insertKey(vc_inputs.getBool(cab_idx, IO_EPK_KEY_PRESENCE));
+        }
+
+        // РБС — внешний пульт имеет приоритет над IOController
+        if (control_signals.analogSignal[CS_RBS].is_active)
+        {
+            if (static_cast<bool>(control_signals.analogSignal[CS_RBS].cur_value))
+                rb[cab_idx][RBS].set();
+            else
+                rb[cab_idx][RBS].reset();
+        }
+        else
+        {
+            applyButton(rb[cab_idx][RBS], IO_RBS);
+        }
+        applyButton(rb[cab_idx][RB1], IO_RB1);
+        applyButton(rb[cab_idx][RBP], IO_RBP);
+
+        // Маневровый режим через IOController
+        if (vc_inputs.contains(cab_idx, IO_SHUNTING_MODE))
+        {
+            if (vc_inputs.getBool(cab_idx, IO_SHUNTING_MODE))
+                shunting_mode_switcher[cab_idx].set();
+            else
+                shunting_mode_switcher[cab_idx].reset();
+        }
+        else
+            shunting_mode_switcher[cab_idx].step();
+
+        // Автопилот через IOController
+        if (vc_inputs.contains(cab_idx, IO_AUTOPILOT))
+        {
+            if (vc_inputs.getBool(cab_idx, IO_AUTOPILOT))
+                autopilot_switcher[cab_idx].set();
+            else
+                autopilot_switcher[cab_idx].reset();
+        }
+        else
+            autopilot_switcher[cab_idx].step();
     }
 }
