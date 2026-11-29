@@ -11,6 +11,8 @@
 #include    "device.h"
 #include    "timer.h"
 
+class VehiclesControlSignalsContainer;
+
 //------------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------------
@@ -33,7 +35,7 @@ public:
 
     void setReleaseKey(int key) { releaseKey = key; }
 
-    void setExternalPos(int target_pos) { external_pos = target_pos; has_external = true; }
+    void setIOControl(const VehiclesControlSignalsContainer *inputs, size_t cab_idx);
 
     float getHandlePos() const { return static_cast<float>(pos) / 2.0f; }
 
@@ -53,9 +55,9 @@ private:
 
     double _dt = 0.0;
 
-    bool has_external = false;
+    const VehiclesControlSignalsContainer *iocontrols = nullptr;
 
-    int external_pos = POS_HOLD;
+    size_t iocontrol_cab = 0;
 
     enum
     {

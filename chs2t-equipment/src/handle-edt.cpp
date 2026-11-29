@@ -1,5 +1,6 @@
 #include    "handle-edt.h"
 #include    "hardware-signals.h"
+#include    <vehicle-control-signals-container.h>
 
 //------------------------------------------------------------------------------
 //
@@ -35,10 +36,14 @@ void HandleEDT::preStep(state_vector_t &Y, double t)
     (void) Y;
     (void) t;
 
-    if (has_external)
+    if (iocontrols && iocontrols->contains(iocontrol_cab, 334))
     {
-        pos_ref = external_pos;
-        has_external = false;
+        int edt_pos = static_cast<int>(std::lround(iocontrols->getValue(iocontrol_cab, 334)));
+        pos_ref = edt_pos;
+    }
+    else if (pressed_keys)
+    {
+        stepKeysControl(t, _dt);
     }
 
     motionTimer.step(t, _dt);
@@ -86,6 +91,15 @@ void HandleEDT::load_config(CfgReader &cfg)
         QString coeff = QString("K%1").arg(i);
         cfg.getDouble(secName, coeff, K[i]);
     }
+}
+
+//------------------------------------------------------------------------------
+//
+//------------------------------------------------------------------------------
+void HandleEDT::setIOControl(const VehiclesControlSignalsContainer *inputs, size_t cab_idx)
+{
+    iocontrols = inputs;
+    iocontrol_cab = cab_idx;
 }
 
 //------------------------------------------------------------------------------

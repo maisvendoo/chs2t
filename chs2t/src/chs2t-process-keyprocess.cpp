@@ -117,17 +117,6 @@ void CHS2T::keyProcess(const simulator_time_t& t, const double& dt)
         applyButton(button_loco_release[cab_idx], IO_LOCO_RELEASE);
         applyButton(button_sbros_cpc[cab_idx], IO_SBROS_CPC);
 
-        // EDT через IOController
-        if (vc_inputs.contains(cab_idx, IO_EDT_HANDLE))
-        {
-            int edt_pos = static_cast<int>(std::lround(vc_inputs.getValue(cab_idx, IO_EDT_HANDLE)));
-            handleEDT[cab_idx]->setExternalPos(edt_pos);
-        }
-        else
-        {
-            handleEDT[cab_idx]->setControl(&pressed_keys_by_cabine[cab_idx]);
-        }
-
         // Ключ ЭПК
         if (vc_inputs.contains(cab_idx, IO_EPK_KEY_TURN))
         {
