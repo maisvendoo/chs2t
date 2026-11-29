@@ -35,12 +35,6 @@ void HandleEDT::preStep(state_vector_t &Y, double t)
     (void) Y;
     (void) t;
 
-    if (has_external)
-    {
-        pos_ref = external_pos;
-        has_external = false;
-    }
-
     switch (pos)
     {
     case POS_RELEASE:
@@ -144,6 +138,22 @@ void HandleEDT::stepExternalControl(double t, double dt)
         {
             pos_ref = POS_HOLD;
         }
+    }
+}
+
+//------------------------------------------------------------------------------
+//
+//------------------------------------------------------------------------------
+//------------------------------------------------------------------------------
+//
+//------------------------------------------------------------------------------
+void HandleEDT::stepExternal(double dt)
+{
+    if (has_external)
+    {
+        pos_ref = external_pos;
+        has_external = false;
+        motionTimer.step(0.0, dt);
     }
 }
 

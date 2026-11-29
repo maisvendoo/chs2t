@@ -35,6 +35,8 @@ public:
 
     void setExternalPos(int target_pos) { external_pos = target_pos; has_external = true; }
 
+    void stepExternal(double dt);
+
     float getHandlePos() const { return static_cast<float>(pos) / 2.0f; }
 
     double getControlSignal() const { return control_signal; }

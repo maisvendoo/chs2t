@@ -254,7 +254,7 @@
 	<Control>
 		<ID>312</ID>
 		<Name>ЭДТ</Name>
-		<Description>Переключение ЭДТ</Description>
+		<Description>Включение ЭДТ</Description>
 		<Type>Toggle</Type>
 		<value1>0.0</value1>
 		<value2>0.0</value2>
