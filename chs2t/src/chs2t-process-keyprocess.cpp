@@ -122,7 +122,6 @@ void CHS2T::keyProcess(const simulator_time_t& t, const double& dt)
         {
             int edt_pos = static_cast<int>(std::lround(vc_inputs.getValue(cab_idx, IO_EDT_HANDLE)));
             handleEDT[cab_idx]->setExternalPos(edt_pos);
-            handleEDT[cab_idx]->stepExternal(dt);
         }
         else
         {
