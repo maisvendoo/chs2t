@@ -581,7 +581,7 @@
 		<NumPositions>3</NumPositions>
 		<MinValue>0</MinValue>
 		<MaxValue>2</MaxValue>
-		<SpringReturnLow>0</SpringReturnLow>
+		<SpringReturnLow>-1</SpringReturnLow>
 		<SpringReturnHigh>2</SpringReturnHigh>
 		<value1>1</value1>
 		<value2>1</value2>
