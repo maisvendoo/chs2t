@@ -572,23 +572,26 @@
 
 	<!-- ================= ЭДТ (рукоятка задатчика) ================= -->
 
-	<!-- EDT: рукоятка задатчика -->
+	<!-- EDT: торможение -->
 	<Control>
 		<ID>334</ID>
-		<Name>Рукоятка ЭДТ</Name>
-		<Description>Задатчик тормозного усилия реостатного тормоза</Description>
-		<Type>Axis</Type>
-		<MinValue>0.0</MinValue>
-		<MaxValue>2.0</MaxValue>
-		<Speed>1.0</Speed>
-		<SpringReturnLow>0.0</SpringReturnLow>
-		<SpringReturnHigh>0.0</SpringReturnHigh>
+		<Name>ЭДТ: торможение</Name>
+		<Description>Задатчик тормозного усилия ЭДТ в положение Торможение</Description>
+		<Type>Button</Type>
 		<value1>0.0</value1>
 		<value2>0.0</value2>
-		<KeyNameInc>KEY_Period</KeyNameInc>
-		<KeyNameDec>KEY_Comma</KeyNameDec>
-		<ObjectNameCab1>Cab1_handle_RT</ObjectNameCab1>
-		<ObjectNameCab2>Cab2_handle_RT</ObjectNameCab2>
+		<KeyName>KEY_Period</KeyName>
+	</Control>
+
+	<!-- EDT: отпуск -->
+	<Control>
+		<ID>335</ID>
+		<Name>ЭДТ: отпуск</Name>
+		<Description>Задатчик тормозного усилия ЭДТ в положение Отпуск</Description>
+		<Type>Button</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_Comma</KeyName>
 	</Control>
 
 </Config>
