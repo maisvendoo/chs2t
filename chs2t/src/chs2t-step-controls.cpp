@@ -13,6 +13,26 @@
 //------------------------------------------------------------------------------
 void CHS2T::stepControls(const double& t, const double& dt)
 {
+    // Автозапуск и автовыключение
+    if (autoStartTimer->isStarted() || autoStopTimer->isStarted())
+    {
+        return;
+    }
+
+    int active_cab = (km21KR2[CAB2].isReversHandle()) ? CAB2 : CAB1;
+
+    if (vc_inputs.getBool(active_cab, IO_AUTOSTART) && initAutostartProgram(active_cab))
+    {
+        autoStartTimer->start();
+        return;
+    }
+
+    if (vc_inputs.getBool(active_cab, IO_AUTOSTOP) && initAutostopProgram(active_cab))
+    {
+        autoStopTimer->start();
+        return;
+    }
+
     for (size_t cab_idx : {CAB1, CAB2})
     {
         if (vc_inputs.contains(cab_idx, IO_CRANE_395))
