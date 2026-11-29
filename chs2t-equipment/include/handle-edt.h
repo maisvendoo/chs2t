@@ -26,7 +26,7 @@ public:
 
     void setReleaseKey(int key) { releaseKey = key; }
 
-    float getHandlePos() const { return static_cast<float>(pos) / 2.0f; }
+    float getHandlePos() const { return static_cast<float>(pos); }
 
     double getControlSignal() const { return control_signal; }
 
