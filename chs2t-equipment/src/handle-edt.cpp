@@ -39,8 +39,9 @@ void HandleEDT::preStep(state_vector_t &Y, double t)
     {
         pos_ref = external_pos;
         has_external = false;
-        motionTimer.step(t, 0.1);
     }
+
+    motionTimer.step(t, _dt);
 
     switch (pos)
     {
@@ -92,8 +93,7 @@ void HandleEDT::load_config(CfgReader &cfg)
 //------------------------------------------------------------------------------
 void HandleEDT::stepKeysControl(double t, double dt)
 {
-    (void) t;
-    (void) dt;
+    _dt = dt;
 
     if (getKeyState(pressed_keys, brakeKey))
     {

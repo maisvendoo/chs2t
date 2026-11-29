@@ -51,6 +51,8 @@ private:
 
     double control_signal;
 
+    double _dt = 0.0;
+
     bool has_external = false;
 
     int external_pos = POS_HOLD;
