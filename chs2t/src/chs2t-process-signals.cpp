@@ -178,22 +178,22 @@ void CHS2T::signalsOutput(const simulator_time_t& t, const double& dt)
         analogSignal[CAB1_SWITCHERS_PANEL_IS_KEY + d] = static_cast<float>(sw_panel[cab_idx].isKey());
         analogSignal[CAB1_SWITCHERS_PANEL_KEY_POS + d] = static_cast<float>(sw_panel[cab_idx].isKeyOn());
         // Верхний ряд
-        analogSignal[CAB1_SWITCHER_EPB + d] = sw_panel[cab_idx].getSwitcherHandlePosition(CHS2tSwitchers::EPB);
-        analogSignal[CAB1_SWITCHER_COMPR_1 + d] = sw_panel[cab_idx].getSwitcherHandlePosition(CHS2tSwitchers::COMPR_1);
-        analogSignal[CAB1_SWITCHER_PANT_FWD + d] = sw_panel[cab_idx].getSwitcherHandlePosition(CHS2tSwitchers::PANT_FWD);
-        analogSignal[CAB1_SWITCHER_FAST_SWITCH + d] = sw_panel[cab_idx].getSwitcherHandlePosition(CHS2tSwitchers::FAST_SW);
+        analogSignal[CAB1_SWITCHER_EPB + d] = static_cast<float>(sw_panel[cab_idx].getSwitcherPosition(CHS2tSwitchers::EPB));
+        analogSignal[CAB1_SWITCHER_COMPR_1 + d] = static_cast<float>(sw_panel[cab_idx].getSwitcherPosition(CHS2tSwitchers::COMPR_1));
+        analogSignal[CAB1_SWITCHER_PANT_FWD + d] = static_cast<float>(sw_panel[cab_idx].getSwitcherPosition(CHS2tSwitchers::PANT_FWD));
+        analogSignal[CAB1_SWITCHER_FAST_SWITCH + d] = static_cast<float>(sw_panel[cab_idx].getSwitcherPosition(CHS2tSwitchers::FAST_SW));
         // Средний ряд
-        analogSignal[CAB1_SWITCHER_FANS + d] = sw_panel[cab_idx].getSwitcherHandlePosition(CHS2tSwitchers::FANS);
-        analogSignal[CAB1_SWITCHER_COMPR_2 + d] = sw_panel[cab_idx].getSwitcherHandlePosition(CHS2tSwitchers::COMPR_2);
-        analogSignal[CAB1_SWITCHER_PANT_BWD + d] = sw_panel[cab_idx].getSwitcherHandlePosition(CHS2tSwitchers::PANT_BWD);
-        analogSignal[CAB1_SWITCHER_AUXCOMPR_SAND_BLINDS + d] = sw_panel[cab_idx].getSwitcherHandlePosition(CHS2tSwitchers::BLINDS);
+        analogSignal[CAB1_SWITCHER_FANS + d] = static_cast<float>(sw_panel[cab_idx].getSwitcherPosition(CHS2tSwitchers::FANS));
+        analogSignal[CAB1_SWITCHER_COMPR_2 + d] = static_cast<float>(sw_panel[cab_idx].getSwitcherPosition(CHS2tSwitchers::COMPR_2));
+        analogSignal[CAB1_SWITCHER_PANT_BWD + d] = static_cast<float>(sw_panel[cab_idx].getSwitcherPosition(CHS2tSwitchers::PANT_BWD));
+        analogSignal[CAB1_SWITCHER_AUXCOMPR_SAND_BLINDS + d] = static_cast<float>(sw_panel[cab_idx].getSwitcherPosition(CHS2tSwitchers::BLINDS));
         // Нижний ряд
-        analogSignal[CAB1_SWITCHER_LIGHT_CAB_DEVICES + d] = sw_panel[cab_idx].getSwitcherHandlePosition(CHS2tSwitchers::CAB_LIGHT);
-        analogSignal[CAB1_SWITCHER_BUFFERLIGHT_L + d] = sw_panel[cab_idx].getSwitcherHandlePosition(CHS2tSwitchers::BUFLIGHT_L);
-        analogSignal[CAB1_SWITCHER_BUFFERLIGHT_R + d] = sw_panel[cab_idx].getSwitcherHandlePosition(CHS2tSwitchers::BUFLIGHT_R);
-        analogSignal[CAB1_SWITCHER_SPOTLIGHT + d] = sw_panel[cab_idx].getSwitcherHandlePosition(CHS2tSwitchers::SPOTLIGHT);
+        analogSignal[CAB1_SWITCHER_LIGHT_CAB_DEVICES + d] = static_cast<float>(sw_panel[cab_idx].getSwitcherPosition(CHS2tSwitchers::CAB_LIGHT));
+        analogSignal[CAB1_SWITCHER_BUFFERLIGHT_L + d] = static_cast<float>(sw_panel[cab_idx].getSwitcherPosition(CHS2tSwitchers::BUFLIGHT_L));
+        analogSignal[CAB1_SWITCHER_BUFFERLIGHT_R + d] = static_cast<float>(sw_panel[cab_idx].getSwitcherPosition(CHS2tSwitchers::BUFLIGHT_R));
+        analogSignal[CAB1_SWITCHER_SPOTLIGHT + d] = static_cast<float>(sw_panel[cab_idx].getSwitcherPosition(CHS2tSwitchers::SPOTLIGHT));
         // Выключатель ЭДТ
-        analogSignal[CAB1_SWITCHER_EDT + d] = sw_panel[cab_idx].getSwitcherHandlePosition(CHS2tSwitchers::EDT);
+        analogSignal[CAB1_SWITCHER_EDT + d] = static_cast<float>(sw_panel[cab_idx].getSwitcherPosition(CHS2tSwitchers::EDT));
 
         // Скоростемер
         analogSignal[CAB1_3SL2M_SPEED + d] = speed_meter[cab_idx]->getArrowPos();

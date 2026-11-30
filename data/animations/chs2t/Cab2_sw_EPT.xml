@@ -7,12 +7,12 @@
 	</AnalogRotation>
 
 	<KeyPoint>
-		<Param>0.0</Param>
+		<Param>0</Param>
 		<Value>0.0</Value>
 	</KeyPoint>
 
 	<KeyPoint>
-		<Param>1.0</Param>
+		<Param>1</Param>
 		<Value>45.0</Value>
 	</KeyPoint>
 
