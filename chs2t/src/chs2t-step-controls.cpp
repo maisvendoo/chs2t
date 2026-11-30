@@ -9,6 +9,8 @@
 #include    <pneumo-hose.h>
 #include    <pneumo-hose-epb.h>
 #include    <coupling-operating-rod.h>
+#include    <train-horn.h>
+#include    <sanding-system.h>
 
 #include    <handle-edt.h>
 
@@ -108,6 +110,10 @@ void CHS2T::stepControls(const double& t, const double& dt)
         applyButton(button_loco_release[cab_idx], IO_LOCO_RELEASE);
         applyButton(button_sbros_cpc[cab_idx], IO_SBROS_CPC);
 
+        // Проброс состояния кнопок в устройства (как в ВЛ60)
+        horn[cab_idx]->setSvistokOn(button_svistok[cab_idx].getState());
+        horn[cab_idx]->setTifonOn(button_tifon[cab_idx].getState());
+
         if (vc_inputs.contains(cab_idx, IO_EPK_KEY_TURN))
         {
             epk[cab_idx]->setKeyOn(vc_inputs.getBool(cab_idx, IO_EPK_KEY_TURN));
@@ -200,4 +206,7 @@ void CHS2T::stepControls(const double& t, const double& dt)
         oper_rod_bwd->setExternalState(-1.0);
     else
         oper_rod_bwd->setExternalState(vc_inputs.getValue(shared_cab, IO_OPER_ROD_BWD));
+
+    // Песок: система одна на локомотив, кнопки — по кабинам
+    sand_system->setSandDeliveryOn(button_sand[CAB1].getState() || button_sand[CAB2].getState());
 }
