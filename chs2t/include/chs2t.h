@@ -614,7 +614,22 @@ private:
         IO_OPER_ROD_FWD     = 348,
         IO_OPER_ROD_FIX_FWD = 349,
         IO_OPER_ROD_BWD     = 350,
-        IO_OPER_ROD_FIX_BWD = 351
+        IO_OPER_ROD_FIX_BWD = 351,
+
+        // Тумблеры панели (пересекаются со switcher_io_ids)
+        IO_SWITCHER_PANT_FWD = 300,
+        IO_SWITCHER_PANT_BWD = 301,
+        IO_SWITCHER_FAST_SW  = 302,
+        IO_SWITCHER_COMPR_1  = 303,
+        IO_SWITCHER_COMPR_2  = 304,
+        IO_SWITCHER_FANS     = 305,
+        IO_SWITCHER_BLINDS   = 306,
+
+        // Ключ панели и реверсор
+        IO_PANEL_KEY_TURN     = 317,
+        IO_PANEL_KEY_PRESENCE = 318,
+        IO_REVERS_POS         = 320,
+        IO_REVERS_PRESENCE    = 321
     };
 
 private slots:
