@@ -16,6 +16,45 @@ public:
     CHS2tIOController(QObject *parent = nullptr);
 
     ~CHS2tIOController() override;
+
+    void init() override;
+
+    void step(float t, float dt, const std::vector<float> *server_signals) override;
+
+private:
+
+    enum
+    {
+        CAB1 = 0,
+        CAB2 = 1,
+        CABS_NUM
+    };
+
+    /// ID тумблеров панели, блокируемых ключом (порядок — как switcher_io_ids)
+    static constexpr uint16_t locked_switcher_ids[] =
+    {
+        307, // EPB
+        303, // COMPR_1
+        300, // PANT_FWD
+        302, // FAST_SW
+        305, // FANS
+        304, // COMPR_2
+        301, // PANT_BWD
+        306  // BLINDS
+    };
+
+    static constexpr size_t LOCKED_NUM = sizeof(locked_switcher_ids) / sizeof(locked_switcher_ids[0]);
+
+    /// SignalID состояния поворота ключа панели (isKeyOn) по кабинам
+    /// CAB1_SWITCHERS_PANEL_KEY_POS = 77, CAB2 = 177 (см. chs2t-signals.h)
+    static constexpr uint16_t panel_key_pos_signal[CABS_NUM] = {77, 177};
+
+    /// Обработчики блокируемых тумблеров [кабина][тумблер]
+    ControlHandler *panel_switcher[CABS_NUM][LOCKED_NUM] = {};
+
+    void lockPanelSwitchers(int cab_idx, const std::vector<float> *server_signals);
+
+    bool isPanelKeyOn(int cab_idx, const std::vector<float> *server_signals) const;
 };
 
 #endif // CHS2T_IO_CONTROLLER_H
