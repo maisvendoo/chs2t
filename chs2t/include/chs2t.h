@@ -604,7 +604,12 @@ private:
         IO_ANGLECOCK_BP_FWD = 340,
         IO_ANGLECOCK_BP_BWD = 341,
         IO_ANGLECOCK_FL_FWD = 342,
-        IO_ANGLECOCK_FL_BWD = 343
+        IO_ANGLECOCK_FL_BWD = 343,
+
+        IO_HOSE_BP_FWD = 344,
+        IO_HOSE_BP_BWD = 345,
+        IO_HOSE_FL_FWD = 346,
+        IO_HOSE_FL_BWD = 347
     };
 
 private slots:

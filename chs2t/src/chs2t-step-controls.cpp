@@ -6,6 +6,8 @@
 #include    <pneumo-shutoff-valve.h>
 #include    <pneumo-combine-crane.h>
 #include    <pneumo-anglecock.h>
+#include    <pneumo-hose.h>
+#include    <pneumo-hose-epb.h>
 
 #include    <handle-edt.h>
 
@@ -180,4 +182,10 @@ void CHS2T::stepControls(const double& t, const double& dt)
 
     if (vc_inputs.getBool(shared_cab, IO_ANGLECOCK_FL_BWD)) anglecock_fl_bwd->open();
     else anglecock_fl_bwd->close();
+
+    // Рукава магистралей
+    hose_bp_fwd->setExternalState(static_cast<int>(std::round(vc_inputs.getValue(shared_cab, IO_HOSE_BP_FWD))));
+    hose_bp_bwd->setExternalState(static_cast<int>(std::round(vc_inputs.getValue(shared_cab, IO_HOSE_BP_BWD))));
+    hose_fl_fwd->setExternalState(static_cast<int>(std::round(vc_inputs.getValue(shared_cab, IO_HOSE_FL_FWD))));
+    hose_fl_bwd->setExternalState(static_cast<int>(std::round(vc_inputs.getValue(shared_cab, IO_HOSE_FL_BWD))));
 }
