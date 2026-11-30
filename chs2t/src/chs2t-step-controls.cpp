@@ -24,6 +24,9 @@ void CHS2T::stepControls(const double& t, const double& dt)
 
     int active_cab = (km21KR2[CAB2].isReversHandle()) ? CAB2 : CAB1;
 
+    // Общий слот для cab-независимых контролов (концевые краны, рукава)
+    const size_t shared_cab = vc_inputs.size() - 1;
+
     if (vc_inputs.getBool(active_cab, IO_AUTOSTART) && initAutostartProgram(active_cab))
     {
         autoStartTimer->start();
@@ -166,27 +169,15 @@ void CHS2T::stepControls(const double& t, const double& dt)
     }
 
     // Концевые краны магистралей
-    if (vc_inputs.contains(active_cab, IO_ANGLECOCK_BP_FWD))
-    {
-        if (vc_inputs.getBool(active_cab, IO_ANGLECOCK_BP_FWD)) anglecock_bp_fwd->open();
-        else anglecock_bp_fwd->close();
-    }
+    if (vc_inputs.getBool(shared_cab, IO_ANGLECOCK_BP_FWD)) anglecock_bp_fwd->open();
+    else anglecock_bp_fwd->close();
 
-    if (vc_inputs.contains(active_cab, IO_ANGLECOCK_BP_BWD))
-    {
-        if (vc_inputs.getBool(active_cab, IO_ANGLECOCK_BP_BWD)) anglecock_bp_bwd->open();
-        else anglecock_bp_bwd->close();
-    }
+    if (vc_inputs.getBool(shared_cab, IO_ANGLECOCK_BP_BWD)) anglecock_bp_bwd->open();
+    else anglecock_bp_bwd->close();
 
-    if (vc_inputs.contains(active_cab, IO_ANGLECOCK_FL_FWD))
-    {
-        if (vc_inputs.getBool(active_cab, IO_ANGLECOCK_FL_FWD)) anglecock_fl_fwd->open();
-        else anglecock_fl_fwd->close();
-    }
+    if (vc_inputs.getBool(shared_cab, IO_ANGLECOCK_FL_FWD)) anglecock_fl_fwd->open();
+    else anglecock_fl_fwd->close();
 
-    if (vc_inputs.contains(active_cab, IO_ANGLECOCK_FL_BWD))
-    {
-        if (vc_inputs.getBool(active_cab, IO_ANGLECOCK_FL_BWD)) anglecock_fl_bwd->open();
-        else anglecock_fl_bwd->close();
-    }
+    if (vc_inputs.getBool(shared_cab, IO_ANGLECOCK_FL_BWD)) anglecock_fl_bwd->open();
+    else anglecock_fl_bwd->close();
 }
