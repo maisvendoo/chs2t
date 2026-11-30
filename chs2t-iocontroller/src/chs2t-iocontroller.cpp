@@ -32,6 +32,11 @@ void CHS2tIOController::init()
         {
             auto handler = control_handlers[cab_idx].getByKey1(locked_switcher_ids[i]);
             panel_switcher[cab_idx][i] = handler.value_or(nullptr);
+
+            if (panel_switcher[cab_idx][i] != nullptr)
+            {
+                panel_switcher_init[cab_idx][i] = panel_switcher[cab_idx][i]->value;
+            }
         }
     }
 }
@@ -89,11 +94,11 @@ void CHS2tIOController::lockPanelSwitchers(int cab_idx, const std::vector<float>
             continue;
         }
 
-        // Серверное значение (дефолт при заблокированной панели)
-        const float server_value = handler->getSignalValue();
-
-        // Возвращаем обработчик к серверному значению, отменяя ввод
-        handler->setValueIfChanged(server_value);
+        // Возвращаем обработчик к стартовому значению из XML
+        // (дефолты сверены с brakes-init.xml). getSignalValue() здесь
+        // не годится: он отдаёт нормализованное 0.0-1.0 для анимаций,
+        // а value хендлера — в единицах MinValue-MaxValue из конфига.
+        handler->setValueIfChanged(panel_switcher_init[cab_idx][i]);
     }
 }
 

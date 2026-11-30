@@ -52,6 +52,9 @@ private:
     /// Обработчики блокируемых тумблеров [кабина][тумблер]
     ControlHandler *panel_switcher[CABS_NUM][LOCKED_NUM] = {};
 
+    /// Стартовые значения обработчиков (дефолты из XML), к ним прибиваем
+    float panel_switcher_init[CABS_NUM][LOCKED_NUM] = {};
+
     void lockPanelSwitchers(int cab_idx, const std::vector<float> *server_signals);
 
     bool isPanelKeyOn(int cab_idx, const std::vector<float> *server_signals) const;
