@@ -635,8 +635,7 @@
 		<Name>Концевой кран ТМ вперёд</Name>
 		<Description>Открытие/закрытие концевого крана тормозной магистрали с передней стороны</Description>
 		<Type>Toggle</Type>
-		<value1>0.0</value1>
-		<value2>0.0</value2>
+		<value>0.0</value>
 		<KeyName>KEY_F2</KeyName>
 		<KeyModOnName>Shift</KeyModOnName>
 		<KeyModOffName>Ctrl</KeyModOffName>
@@ -648,8 +647,7 @@
 		<Name>Концевой кран ТМ назад</Name>
 		<Description>Открытие/закрытие концевого крана тормозной магистрали с задней стороны</Description>
 		<Type>Toggle</Type>
-		<value1>0.0</value1>
-		<value2>0.0</value2>
+		<value>0.0</value>
 		<KeyName>KEY_F3</KeyName>
 		<KeyModOnName>Shift</KeyModOnName>
 		<KeyModOffName>Ctrl</KeyModOffName>
@@ -661,8 +659,7 @@
 		<Name>Концевой кран ПМ вперёд</Name>
 		<Description>Открытие/закрытие концевого крана питательной магистрали с передней стороны</Description>
 		<Type>Toggle</Type>
-		<value1>0.0</value1>
-		<value2>0.0</value2>
+		<value>0.0</value>
 		<KeyName>KEY_F6</KeyName>
 		<KeyModOnName>Shift</KeyModOnName>
 		<KeyModOffName>Ctrl</KeyModOffName>
@@ -674,8 +671,7 @@
 		<Name>Концевой кран ПМ назад</Name>
 		<Description>Открытие/закрытие концевого крана питательной магистрали с задней стороны</Description>
 		<Type>Toggle</Type>
-		<value1>0.0</value1>
-		<value2>0.0</value2>
+		<value>0.0</value>
 		<KeyName>KEY_F7</KeyName>
 		<KeyModOnName>Shift</KeyModOnName>
 		<KeyModOffName>Ctrl</KeyModOffName>
