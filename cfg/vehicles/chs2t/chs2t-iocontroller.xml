@@ -751,4 +751,64 @@
 		<KeyModDecName>Ctrl</KeyModDecName>
 	</Control>
 
+	<!-- ================= РАСЦЕПНЫЕ РЫЧАГИ СЦЕПКИ ================= -->
+
+	<!-- Расцепной рычаг передней сцепки: положение -->
+	<Control>
+		<ID>348</ID>
+		<Name>Расцепной рычаг передней сцепки</Name>
+		<Description>Положение рычага: нормальное/расцепление, пружинный возврат</Description>
+		<Type>Switcher</Type>
+		<NumPositions>2</NumPositions>
+		<MinValue>-1.0</MinValue>
+		<MaxValue>1.0</MaxValue>
+		<value>1.0</value>
+		<SpringReturnLow>0</SpringReturnLow>
+		<KeyNameInc>KEY_X</KeyNameInc>
+		<KeyModIncName></KeyModIncName>
+		<KeyNameDec>KEY_X</KeyNameDec>
+		<KeyModDecName>Shift</KeyModDecName>
+	</Control>
+
+	<!-- Фиксация расцепного рычага передней сцепки -->
+	<Control>
+		<ID>349</ID>
+		<Name>Фиксация расцепного рычага передней сцепки</Name>
+		<Description>Зафиксировать рычаг в расцепленном положении</Description>
+		<Type>Toggle</Type>
+		<value>0.0</value>
+		<KeyName>KEY_X</KeyName>
+		<KeyModOnName>Alt+Shift</KeyModOnName>
+		<KeyModOffName>Alt+Shift</KeyModOffName>
+	</Control>
+
+	<!-- Расцепной рычаг задней сцепки: положение -->
+	<Control>
+		<ID>350</ID>
+		<Name>Расцепной рычаг задней сцепки</Name>
+		<Description>Положение рычага: нормальное/расцепление, пружинный возврат</Description>
+		<Type>Switcher</Type>
+		<NumPositions>2</NumPositions>
+		<MinValue>-1.0</MinValue>
+		<MaxValue>1.0</MaxValue>
+		<value>1.0</value>
+		<SpringReturnLow>0</SpringReturnLow>
+		<KeyNameInc>KEY_C</KeyNameInc>
+		<KeyModIncName></KeyModIncName>
+		<KeyNameDec>KEY_C</KeyNameDec>
+		<KeyModDecName>Shift</KeyModDecName>
+	</Control>
+
+	<!-- Фиксация расцепного рычага задней сцепки -->
+	<Control>
+		<ID>351</ID>
+		<Name>Фиксация расцепного рычага задней сцепки</Name>
+		<Description>Зафиксировать рычаг в расцепленном положении</Description>
+		<Type>Toggle</Type>
+		<value>0.0</value>
+		<KeyName>KEY_C</KeyName>
+		<KeyModOnName>Alt+Shift</KeyModOnName>
+		<KeyModOffName>Alt+Shift</KeyModOffName>
+	</Control>
+
 </Config>

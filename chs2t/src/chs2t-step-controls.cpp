@@ -8,6 +8,7 @@
 #include    <pneumo-anglecock.h>
 #include    <pneumo-hose.h>
 #include    <pneumo-hose-epb.h>
+#include    <coupling-operating-rod.h>
 
 #include    <handle-edt.h>
 
@@ -188,4 +189,15 @@ void CHS2T::stepControls(const double& t, const double& dt)
     hose_bp_bwd->setExternalState(static_cast<int>(std::round(vc_inputs.getValue(shared_cab, IO_HOSE_BP_BWD))));
     hose_fl_fwd->setExternalState(static_cast<int>(std::round(vc_inputs.getValue(shared_cab, IO_HOSE_FL_FWD))));
     hose_fl_bwd->setExternalState(static_cast<int>(std::round(vc_inputs.getValue(shared_cab, IO_HOSE_FL_BWD))));
+
+    // Расцепные рычаги сцепных устройств (общие, не привязаны к кабинам)
+    if (vc_inputs.getBool(shared_cab, IO_OPER_ROD_FIX_FWD))
+        oper_rod_fwd->setExternalState(-1.0);
+    else
+        oper_rod_fwd->setExternalState(vc_inputs.getValue(shared_cab, IO_OPER_ROD_FWD));
+
+    if (vc_inputs.getBool(shared_cab, IO_OPER_ROD_FIX_BWD))
+        oper_rod_bwd->setExternalState(-1.0);
+    else
+        oper_rod_bwd->setExternalState(vc_inputs.getValue(shared_cab, IO_OPER_ROD_BWD));
 }

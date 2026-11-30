@@ -609,7 +609,12 @@ private:
         IO_HOSE_BP_FWD = 344,
         IO_HOSE_BP_BWD = 345,
         IO_HOSE_FL_FWD = 346,
-        IO_HOSE_FL_BWD = 347
+        IO_HOSE_FL_BWD = 347,
+
+        IO_OPER_ROD_FWD     = 348,
+        IO_OPER_ROD_FIX_FWD = 349,
+        IO_OPER_ROD_BWD     = 350,
+        IO_OPER_ROD_FIX_BWD = 351
     };
 
 private slots:
