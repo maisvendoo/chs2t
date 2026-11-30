@@ -627,4 +627,58 @@
 		<ObjectNameCab2>Cab2_Kran_combine</ObjectNameCab2>
 	</Control>
 
+	<!-- ================= КОНЦЕВЫЕ КРАНЫ ================= -->
+
+	<!-- Концевой кран тормозной магистрали вперёд -->
+	<Control>
+		<ID>340</ID>
+		<Name>Концевой кран ТМ вперёд</Name>
+		<Description>Открытие/закрытие концевого крана тормозной магистрали с передней стороны</Description>
+		<Type>Toggle</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_F2</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+	</Control>
+
+	<!-- Концевой кран тормозной магистрали назад -->
+	<Control>
+		<ID>341</ID>
+		<Name>Концевой кран ТМ назад</Name>
+		<Description>Открытие/закрытие концевого крана тормозной магистрали с задней стороны</Description>
+		<Type>Toggle</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_F3</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+	</Control>
+
+	<!-- Концевой кран питательной магистрали вперёд -->
+	<Control>
+		<ID>342</ID>
+		<Name>Концевой кран ПМ вперёд</Name>
+		<Description>Открытие/закрытие концевого крана питательной магистрали с передней стороны</Description>
+		<Type>Toggle</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_F6</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+	</Control>
+
+	<!-- Концевой кран питательной магистрали назад -->
+	<Control>
+		<ID>343</ID>
+		<Name>Концевой кран ПМ назад</Name>
+		<Description>Открытие/закрытие концевого крана питательной магистрали с задней стороны</Description>
+		<Type>Toggle</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<KeyName>KEY_F7</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+	</Control>
+
 </Config>

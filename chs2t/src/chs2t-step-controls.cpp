@@ -5,6 +5,7 @@
 #include    <loco-crane.h>
 #include    <pneumo-shutoff-valve.h>
 #include    <pneumo-combine-crane.h>
+#include    <pneumo-anglecock.h>
 
 #include    <handle-edt.h>
 
@@ -162,5 +163,30 @@ void CHS2T::stepControls(const double& t, const double& dt)
         {
             combine_crane[cab_idx]->setCombineCranePosition(static_cast<int>(std::lround(vc_inputs.getValue(cab_idx, IO_COMBINE_CRANE))));
         }
+    }
+
+    // Концевые краны магистралей
+    if (vc_inputs.contains(active_cab, IO_ANGLECOCK_BP_FWD))
+    {
+        if (vc_inputs.getBool(active_cab, IO_ANGLECOCK_BP_FWD)) anglecock_bp_fwd->open();
+        else anglecock_bp_fwd->close();
+    }
+
+    if (vc_inputs.contains(active_cab, IO_ANGLECOCK_BP_BWD))
+    {
+        if (vc_inputs.getBool(active_cab, IO_ANGLECOCK_BP_BWD)) anglecock_bp_bwd->open();
+        else anglecock_bp_bwd->close();
+    }
+
+    if (vc_inputs.contains(active_cab, IO_ANGLECOCK_FL_FWD))
+    {
+        if (vc_inputs.getBool(active_cab, IO_ANGLECOCK_FL_FWD)) anglecock_fl_fwd->open();
+        else anglecock_fl_fwd->close();
+    }
+
+    if (vc_inputs.contains(active_cab, IO_ANGLECOCK_FL_BWD))
+    {
+        if (vc_inputs.getBool(active_cab, IO_ANGLECOCK_FL_BWD)) anglecock_fl_bwd->open();
+        else anglecock_fl_bwd->close();
     }
 }

@@ -599,7 +599,12 @@ private:
         IO_AUTOPILOT     = 333,
         IO_EDT_HANDLE    = 334,
         IO_SHUTOFF_CRANE = 335,
-        IO_COMBINE_CRANE = 336
+        IO_COMBINE_CRANE = 336,
+
+        IO_ANGLECOCK_BP_FWD = 340,
+        IO_ANGLECOCK_BP_BWD = 341,
+        IO_ANGLECOCK_FL_FWD = 342,
+        IO_ANGLECOCK_FL_BWD = 343
     };
 
 private slots:
