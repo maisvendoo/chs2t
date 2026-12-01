@@ -61,6 +61,13 @@ private:
     ControlHandler *revers_handle[CABS_NUM] = {nullptr, nullptr};
     ControlHandler *main_handle[CABS_NUM]   = {nullptr, nullptr};
 
+    /// Хендлеры наличия/поворота извлекаемых органов управления
+    ControlHandler *revers_presence[CABS_NUM]      = {nullptr, nullptr}; // 321
+    ControlHandler *panel_key_presence[CABS_NUM]   = {nullptr, nullptr}; // 318
+    ControlHandler *panel_key_turn[CABS_NUM]       = {nullptr, nullptr}; // 317
+    ControlHandler *epk_presence[CABS_NUM]         = {nullptr, nullptr}; // 323
+    ControlHandler *epk_turn[CABS_NUM]             = {nullptr, nullptr}; // 322
+
     /// Последнее разрешённое положение реверсора (для фиксации при тяге)
     float saved_reverser[CABS_NUM] = {0.0f, 0.0f};
 
@@ -68,6 +75,9 @@ private:
 
     /// Взаимные механические блокировки реверсора и главного контроллера
     void lockReversMain(int cab_idx);
+
+    /// Блокировка извлечения органа, пока он не в нейтрали/выключен
+    void lockExtraction(int cab_idx);
 
     bool isPanelKeyOn(int cab_idx, const std::vector<float> *server_signals) const;
 };

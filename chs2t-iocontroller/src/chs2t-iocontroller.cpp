@@ -48,6 +48,13 @@ void CHS2tIOController::init()
         auto main = control_handlers[cab_idx].getByKey1(352);
         main_handle[cab_idx] = main.value_or(nullptr);
 
+        // Наличие/поворот извлекаемых органов
+        revers_presence[cab_idx]    = control_handlers[cab_idx].getByKey1(321).value_or(nullptr);
+        panel_key_presence[cab_idx] = control_handlers[cab_idx].getByKey1(318).value_or(nullptr);
+        panel_key_turn[cab_idx]     = control_handlers[cab_idx].getByKey1(317).value_or(nullptr);
+        epk_presence[cab_idx]       = control_handlers[cab_idx].getByKey1(323).value_or(nullptr);
+        epk_turn[cab_idx]           = control_handlers[cab_idx].getByKey1(322).value_or(nullptr);
+
         if (revers_handle[cab_idx] != nullptr)
         {
             saved_reverser[cab_idx] = revers_handle[cab_idx]->value;
@@ -90,6 +97,42 @@ void CHS2tIOController::step(float t, float dt, const std::vector<float> *server
     {
         lockPanelSwitchers(cab_idx, server_signals);
         lockReversMain(cab_idx);
+        lockExtraction(cab_idx);
+    }
+}
+
+//------------------------------------------------------------------------------
+//  Блокировка извлечения органа, пока он не в нейтрали/выключен.
+//  Модель уже отказывается извлекать; здесь возвращаем хендлеру наличие
+//  значение «вставлено», чтобы клиент не показывал и не шлёт попытку извлечения.
+//------------------------------------------------------------------------------
+void CHS2tIOController::lockExtraction(int cab_idx)
+{
+    // Реверсор: извлечение только при положении 0
+    if (revers_presence[cab_idx] != nullptr && revers_handle[cab_idx] != nullptr)
+    {
+        if (revers_presence[cab_idx]->toInt() == 0 && revers_handle[cab_idx]->toInt() != 0)
+        {
+            revers_presence[cab_idx]->setValueIfChanged(1.0f);
+        }
+    }
+
+    // Ключ панели: извлечение только при неповёрнутом ключе
+    if (panel_key_presence[cab_idx] != nullptr && panel_key_turn[cab_idx] != nullptr)
+    {
+        if (panel_key_presence[cab_idx]->toInt() == 0 && panel_key_turn[cab_idx]->toInt() != 0)
+        {
+            panel_key_presence[cab_idx]->setValueIfChanged(1.0f);
+        }
+    }
+
+    // Ключ ЭПК: извлечение только при выключенном ключе
+    if (epk_presence[cab_idx] != nullptr && epk_turn[cab_idx] != nullptr)
+    {
+        if (epk_presence[cab_idx]->toInt() == 0 && epk_turn[cab_idx]->toInt() != 0)
+        {
+            epk_presence[cab_idx]->setValueIfChanged(1.0f);
+        }
     }
 }
 
