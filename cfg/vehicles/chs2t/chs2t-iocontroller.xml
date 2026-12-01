@@ -294,6 +294,7 @@
 		<KeyModOnName>Alt</KeyModOnName>
 		<KeyModOffName>Alt</KeyModOffName>
 		<ObjectNameCab1>Cab1_panel_key_holder</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_panel_key_holder</ObjectNameCab2>
 	</Control>
 
 	<!-- ================= РЕВЕРСИВНАЯ РУКОЯТКА И КЛЮЧ ЭПК ================= -->
@@ -331,6 +332,7 @@
 		<KeyModOnName>Shift</KeyModOnName>
 		<KeyModOffName>Ctrl</KeyModOffName>
 		<ObjectNameCab1>Cab1_revers_holder</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_revers_holder</ObjectNameCab2>
 	</Control>
 
 	<!-- Ключ ЭПК: поворот -->
@@ -360,6 +362,7 @@
 		<KeyModOnName>Alt</KeyModOnName>
 		<KeyModOffName>Alt</KeyModOffName>
 		<ObjectNameCab1>Cab1_EPK_key_holder</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_EPK_key_holder</ObjectNameCab2>
 	</Control>
 
 	<!-- ================= ГЛАВНЫЙ КОНТРОЛЛЕР (ШТУРВАЛ) ================= -->
@@ -560,6 +563,8 @@
 		<value1>0.0</value1>
 		<value2>0.0</value2>
 		<KeyName>KEY_Tilde</KeyName>
+		<ObjectNameCab1>Cab1_RBP</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_RBP</ObjectNameCab2>
 	</Control>
 
 	<!-- ================= ПЕРЕКЛЮЧАТЕЛИ ================= -->
