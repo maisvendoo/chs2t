@@ -10,6 +10,7 @@ namespace
 {
     constexpr uint16_t km_reverser_pos_id      = 320;
     constexpr uint16_t km_reverser_presence_id = 321;
+    constexpr uint16_t km_main_io_id           = 352;
 }
 
 
@@ -315,6 +316,28 @@ void Km21KR2::stepKeysControl(double t, double dt)
         }
     }
 
+    // Управление главным контроллером (штурвалом) из IOController
+    bool main_io = false;
+
+    if (iocontrols && iocontrols->contains(iocontrol_cab, km_main_io_id))
+    {
+        const int cmd = static_cast<int>(std::lround(iocontrols->getValue(iocontrol_cab, km_main_io_id)));
+        const bool pressed = iocontrols->getParam(iocontrol_cab, km_main_io_id, 0) > 0.5f;
+        const int fw = static_cast<int>(std::lround(iocontrols->getParam(iocontrol_cab, km_main_io_id, 1)));
+
+        if (pressed)
+        {
+            setFieldWeakPos(static_cast<std::int8_t>(fw));
+        }
+        else
+        {
+            setControlPos(static_cast<std::int8_t>(cmd));
+            setFieldWeakPos(0);
+        }
+
+        main_io = true;
+    }
+
     controlState.k01 = (reverseState == 1);
     controlState.k02 = (reverseState == -1);
 
@@ -337,7 +360,7 @@ void Km21KR2::stepKeysControl(double t, double dt)
         old_key_state_fwd_or_bwd = false;
         old_key_state_inc_or_dec = false;
 
-        if ((getMainHeight() <= 0.99) && (mainShaftPos != -2))
+        if (!main_io && (getMainHeight() <= 0.99) && (mainShaftPos != -2))
         {
             setControlPos(0);
         }
@@ -406,6 +429,9 @@ void Km21KR2::stepKeysControl(double t, double dt)
 
     old_key_state_fwd_or_bwd = false;
 
+    // Клавишное управление главным контроллером (если не управляется IOController)
+    if (!main_io)
+    {
     if (key_reset_auto)
     {
         old_key_state_inc_or_dec = true;
@@ -513,6 +539,7 @@ void Km21KR2::stepKeysControl(double t, double dt)
     if (fieldWeakShaft == 0)
     {
         ref_height_for_field_weak = false;
+    }
     }
 }
 

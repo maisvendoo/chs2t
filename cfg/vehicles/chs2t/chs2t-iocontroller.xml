@@ -359,6 +359,26 @@
 		<KeyModOffName>Alt</KeyModOffName>
 	</Control>
 
+	<!-- ================= ГЛАВНЫЙ КОНТРОЛЛЕР (ШТУРВАЛ) ================= -->
+
+	<!-- Контроллер машиниста (главная рукоятка) -->
+	<Control>
+		<ID>352</ID>
+		<Name>Контроллер машиниста (штурвал)</Name>
+		<Description>Главный контроллер КМ-21КР2: командный вал и ослабление поля</Description>
+		<Type>KM21</Type>
+		<NumParams>2</NumParams>
+		<NumPositions>5</NumPositions>
+		<MinValue>-2</MinValue>
+		<MaxValue>2</MaxValue>
+		<value1>0</value1>
+		<value2>0</value2>
+		<KeyNameInc>KEY_A</KeyNameInc>
+		<KeyNameDec>KEY_D</KeyNameDec>
+		<ObjectNameCab1>Cab1_Shturval</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_Shturval</ObjectNameCab2>
+	</Control>
+
 	<!-- ================= КРАНЫ ================= -->
 
 	<!-- Кран машиниста 395 -->
