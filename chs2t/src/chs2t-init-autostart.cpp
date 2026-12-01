@@ -64,6 +64,12 @@ bool CHS2T::initAutostartProgram(int cab_autostart_request)
     epk[CAB1]->setControl();
     epk[CAB2]->setControl();
 
+    // Отцепляем IOController на время программы, чтобы он не боролся с шагами
+    sw_panel[CAB1].setIOControl(nullptr, 0);
+    sw_panel[CAB2].setIOControl(nullptr, 0);
+    km21KR2[CAB1].setIOControl(nullptr, 0);
+    km21KR2[CAB2].setIOControl(nullptr, 0);
+
     return true;
 }
 
@@ -181,6 +187,12 @@ void CHS2T::slotAutostart()
     km21KR2[CAB2].setControl(&pressed_keys_by_cabine[CAB2]);
     epk[CAB1]->setControl(&pressed_keys_by_cabine[CAB1]);
     epk[CAB2]->setControl(&pressed_keys_by_cabine[CAB2]);
+
+    // Возвращаем управление IOController
+    sw_panel[CAB1].setIOControl(&vc_inputs, CAB1);
+    sw_panel[CAB2].setIOControl(&vc_inputs, CAB2);
+    km21KR2[CAB1].setIOControl(&vc_inputs, CAB1);
+    km21KR2[CAB2].setIOControl(&vc_inputs, CAB2);
 
     autoStartTimer->stop();
 
