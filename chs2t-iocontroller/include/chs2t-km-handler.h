@@ -70,8 +70,8 @@ private:
     int  pulse_cmd = KM_CMD_0;
     float pulse_timer = 0.0f;
 
-    float hold_autoset_delay = 0.3f;   // задержка перехода ЛКМ-удержание в автонабор
-    float hold_autoreset_delay = 1.0f; // задержка ПКМ-удержание до автосброса
+    float hold_autoset_delay = 2.0f;   // задержка перехода ЛКМ-удержание в автонабор
+    float hold_autoreset_delay = 2.0f; // задержка ПКМ-удержание до автосброса
 
     void setCommand(int cmd, bool send_it = true);
 
