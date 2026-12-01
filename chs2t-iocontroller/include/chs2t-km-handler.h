@@ -49,10 +49,25 @@ public:
 
     QString getState() const override;
 
+    /// Механическая блокировка: нейтральный реверсор запрещает тягу и ОП
+    void setReverserNeutral(bool neutral)
+    {
+        m_reverser_neutral = neutral;
+    }
+
+    /// Вал ослабления поля активен (штурвал опущен)
+    bool isFieldWeakActive() const
+    {
+        return m_pressed;
+    }
+
 private:
 
     /// Штурвал опущен (режим шунтов)
     bool m_pressed = false;
+
+    /// Реверсор в нейтрали (запрет тяги и ослабления поля)
+    bool m_reverser_neutral = false;
 
     /// Позиция ослабления поля 0..5
     int m_field_weak = 0;

@@ -40,6 +40,18 @@ void CHS2tIOController::init()
                 panel_switcher_init[cab_idx][i] = panel_switcher[cab_idx][i]->value;
             }
         }
+
+        // Реверсор (320) и главный контроллер (352)
+        auto rev = control_handlers[cab_idx].getByKey1(320);
+        revers_handle[cab_idx] = rev.value_or(nullptr);
+
+        auto main = control_handlers[cab_idx].getByKey1(352);
+        main_handle[cab_idx] = main.value_or(nullptr);
+
+        if (revers_handle[cab_idx] != nullptr)
+        {
+            saved_reverser[cab_idx] = revers_handle[cab_idx]->value;
+        }
     }
 }
 
@@ -77,6 +89,35 @@ void CHS2tIOController::step(float t, float dt, const std::vector<float> *server
     for (auto cab_idx : {CAB1, CAB2})
     {
         lockPanelSwitchers(cab_idx, server_signals);
+        lockReversMain(cab_idx);
+    }
+}
+
+//------------------------------------------------------------------------------
+//  Взаимные механические блокировки реверсора и главного контроллера
+//------------------------------------------------------------------------------
+void CHS2tIOController::lockReversMain(int cab_idx)
+{
+    if (revers_handle[cab_idx] == nullptr || main_handle[cab_idx] == nullptr)
+    {
+        return;
+    }
+
+    // Реверсор в нейтрали => главный и вал ОП принудительно в 0 (запрет тяги)
+    const bool rev_neutral = (revers_handle[cab_idx]->toInt() == 0);
+    HandlerKm21 *main_km = static_cast<HandlerKm21 *>(main_handle[cab_idx]);
+    main_km->setReverserNeutral(rev_neutral);
+
+    // Главный не в 0 или вал ОП активен => фиксируем положение реверсора
+    const bool main_active = (main_handle[cab_idx]->toInt() != 0) || main_km->isFieldWeakActive();
+
+    if (main_active)
+    {
+        revers_handle[cab_idx]->setValueIfChanged(saved_reverser[cab_idx]);
+    }
+    else
+    {
+        saved_reverser[cab_idx] = revers_handle[cab_idx]->value;
     }
 }
 

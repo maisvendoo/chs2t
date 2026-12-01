@@ -57,7 +57,17 @@ private:
     /// Стартовые значения обработчиков (дефолты из XML), к ним прибиваем
     float panel_switcher_init[CABS_NUM][LOCKED_NUM] = {};
 
+    /// Хендлер реверсора (ID 320) и главного контроллера (ID 352) по кабинам
+    ControlHandler *revers_handle[CABS_NUM] = {nullptr, nullptr};
+    ControlHandler *main_handle[CABS_NUM]   = {nullptr, nullptr};
+
+    /// Последнее разрешённое положение реверсора (для фиксации при тяге)
+    float saved_reverser[CABS_NUM] = {0.0f, 0.0f};
+
     void lockPanelSwitchers(int cab_idx, const std::vector<float> *server_signals);
+
+    /// Взаимные механические блокировки реверсора и главного контроллера
+    void lockReversMain(int cab_idx);
 
     bool isPanelKeyOn(int cab_idx, const std::vector<float> *server_signals) const;
 };

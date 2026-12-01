@@ -235,6 +235,25 @@ void HandlerKm21::step(float t, float dt)
 {
     (void) t;
 
+    // ----- Взаимные механические блокировки -----
+
+    // Нейтральный реверсор => главный и вал ОП принудительно в 0
+    if (m_reverser_neutral)
+    {
+        if ((value != 0.0f) || m_pressed || (m_field_weak != 0))
+        {
+            m_pressed = false;
+            m_field_weak = 0;
+            setCommand(KM_CMD_0, false);
+            sendState();
+        }
+    }
+    // Вдавленный штурвал (вал ОП) => командный вал принудительно в 0
+    else if (m_pressed && (value != 0.0f))
+    {
+        setCommand(KM_CMD_0);
+    }
+
     const float dts = (dt > 0.0f) ? dt : 0.0f;
 
     // Удержание ЛКМ -> автонабор
