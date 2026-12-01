@@ -3,6 +3,8 @@
 #include    <core/get_module.h>
 #include    <switcher-handler.h>
 
+#include    <chs2t-km-handler.h>
+
 //------------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------------
@@ -39,6 +41,30 @@ void CHS2tIOController::init()
             }
         }
     }
+}
+
+//------------------------------------------------------------------------------
+//
+//------------------------------------------------------------------------------
+ControlHandler *CHS2tIOController::create_handler(QString type, QDomNode secNode, CfgReader &cfg)
+{
+    ControlHandler *ctrl_handler = nullptr;
+
+    if (type == "KM21")
+    {
+        ctrl_handler = new HandlerKm21;
+    }
+    else
+    {
+        ctrl_handler = IOController::create_handler(type, secNode, cfg);
+    }
+
+    if (ctrl_handler != nullptr)
+    {
+        ctrl_handler->load_config(cfg, secNode);
+    }
+
+    return ctrl_handler;
 }
 
 //------------------------------------------------------------------------------

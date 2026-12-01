@@ -30,6 +30,8 @@ private:
         CABS_NUM
     };
 
+    ControlHandler *create_handler(QString type, QDomNode secNode, CfgReader &cfg) override;
+
     /// ID тумблеров панели, блокируемых ключом (порядок — как switcher_io_ids)
     static constexpr uint16_t locked_switcher_ids[] =
     {
