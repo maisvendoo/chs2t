@@ -78,6 +78,9 @@ private:
     bool rmb_hold = false;
     float rmb_hold_time = 0.0f;
 
+    /// Удержание клавиши команды (A/D/Q/E) - подавляет пружинный возврат
+    bool cmd_key_held = false;
+
     /// Фиксация автосброса до любого следующего клика
     bool auto_reset_locked = false;
 

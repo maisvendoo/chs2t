@@ -182,10 +182,28 @@ void HandlerKm21::processMouseInput(uint32_t button, bool is_pressed)
 //------------------------------------------------------------------------------
 void HandlerKm21::processKeyInput(const std::set<uint16_t> &pressed_keys)
 {
-    bool isShift = isKeyModifier(pressed_keys, "Shift");
+    const bool isShift   = isKeyModifier(pressed_keys, "Shift");
+    const bool isControl = isKeyModifier(pressed_keys, "Ctrl");
 
-    // Клавишное зеркало мыши
-    if (getKeyState(pressed_keys, keyCodeInc))       // A
+    // Удержание клавиши команды - чтобы пружинный возврат (в step) не сбрасывал
+    cmd_key_held = getKeyState(pressed_keys, keyCodeInc)
+                || getKeyState(pressed_keys, keyCodeDec)
+                || getKeyState(pressed_keys, KEY_Q)
+                || getKeyState(pressed_keys, KEY_E);
+
+    // Быстрый сброс: Ctrl+D -> командный вал и вал ОП в 0
+    if (getKeyState(pressed_keys, keyCodeDec) && isControl)
+    {
+        auto_reset_locked = false;
+        m_pressed = false;
+        m_field_weak = 0;
+        setCommand(KM_CMD_0, false);
+        sendState();
+        return;
+    }
+
+    // A - набор или шунт вверх
+    if (getKeyState(pressed_keys, keyCodeInc))
     {
         auto_reset_locked = false;
 
@@ -197,13 +215,18 @@ void HandlerKm21::processKeyInput(const std::set<uint16_t> &pressed_keys)
         }
         else
         {
-            setCommand(KM_CMD_SET);
+            // Командная клавиша - выходим из режима шунтов
+            m_pressed = false;
+            m_field_weak = 0;
+            setCommand(KM_CMD_SET, false);
+            sendState();
         }
 
         return;
     }
 
-    if (getKeyState(pressed_keys, keyCodeDec))       // D
+    // D - сброс или шунт вниз
+    if (getKeyState(pressed_keys, keyCodeDec))
     {
         auto_reset_locked = false;
 
@@ -211,7 +234,6 @@ void HandlerKm21::processKeyInput(const std::set<uint16_t> &pressed_keys)
         {
             m_field_weak = std::max(m_field_weak - 1, 0);
 
-            // При обнулении шунтов - подъём штурвала
             if (m_field_weak == 0)
             {
                 m_pressed = false;
@@ -221,9 +243,34 @@ void HandlerKm21::processKeyInput(const std::set<uint16_t> &pressed_keys)
         }
         else
         {
-            setCommand(KM_CMD_RESET);
+            m_pressed = false;
+            m_field_weak = 0;
+            setCommand(KM_CMD_RESET, false);
+            sendState();
         }
 
+        return;
+    }
+
+    // Q - автонабор (+2)
+    if (getKeyState(pressed_keys, KEY_Q))
+    {
+        auto_reset_locked = false;
+        m_pressed = false;
+        m_field_weak = 0;
+        setCommand(KM_CMD_AUTOSET, false);
+        sendState();
+        return;
+    }
+
+    // E - автосброс (-2) с фиксацией до следующего клика/клавиши
+    if (getKeyState(pressed_keys, KEY_E))
+    {
+        auto_reset_locked = true;
+        m_pressed = false;
+        m_field_weak = 0;
+        setCommand(KM_CMD_AUTORESET, false);
+        sendState();
         return;
     }
 }
@@ -279,9 +326,9 @@ void HandlerKm21::step(float t, float dt)
         }
     }
 
-    // Пружинный возврат из нефиксированных положений (если ничего не держим
-    // и не зафиксирован автосброс)
-    if (!m_pressed && !lmb_hold && !rmb_hold && !auto_reset_locked)
+    // Пружинный возврат из нефиксированных положений (если ничего не держим,
+    // не зафиксирован автосброс и не зажата клавиша команды)
+    if (!m_pressed && !lmb_hold && !rmb_hold && !auto_reset_locked && !cmd_key_held)
     {
         if (isNonFixed(static_cast<int>(value)))
         {
