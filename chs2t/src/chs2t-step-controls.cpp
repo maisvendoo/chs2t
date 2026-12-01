@@ -35,12 +35,14 @@ void CHS2T::stepControls(const double& t, const double& dt)
     if (vc_inputs.getBool(active_cab, IO_AUTOSTART) && initAutostartProgram(active_cab))
     {
         autoStartTimer->start();
+        initClientInputSignal(active_cab, IO_AUTOSTART, 0.0f);
         return;
     }
 
     if (vc_inputs.getBool(active_cab, IO_AUTOSTOP) && initAutostopProgram(active_cab))
     {
         autoStopTimer->start();
+        initClientInputSignal(active_cab, IO_AUTOSTOP, 0.0f);
         return;
     }
 
