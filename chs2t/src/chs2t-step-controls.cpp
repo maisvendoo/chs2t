@@ -53,11 +53,6 @@ void CHS2T::stepControls(const double& t, const double& dt)
             int brake_crane_pos = static_cast<int>(std::lround(vc_inputs.getValue(cab_idx, IO_CRANE_395)));
             brake_crane[cab_idx]->setHandlePosition(brake_crane_pos);
         }
-        else if (control_signals.analogSignal[CS_BRAKE_CRANE].is_active)
-        {
-            int brake_crane_pos = static_cast<int>(control_signals.analogSignal[CS_BRAKE_CRANE].cur_value);
-            brake_crane[cab_idx]->setHandlePosition(brake_crane_pos);
-        }
         else
         {
             brake_crane[cab_idx]->setControl(&pressed_keys_by_cabine[cab_idx]);
@@ -67,23 +62,6 @@ void CHS2T::stepControls(const double& t, const double& dt)
         {
             double pos = vc_inputs.getValue(cab_idx, IO_CRANE_254);
             loco_crane[cab_idx]->release(false);
-            loco_crane[cab_idx]->setHandlePosition(pos);
-        }
-        else if (control_signals.analogSignal[CS_LOCO_CRANE].is_active)
-        {
-            double pos = 0.0;
-
-            if (static_cast<bool>(control_signals.analogSignal[CS_RELEASE_VALVE].cur_value))
-            {
-                loco_crane[cab_idx]->release(true);
-                pos = -1.0;
-            }
-            else
-            {
-                loco_crane[cab_idx]->release(false);
-                pos = control_signals.analogSignal[CS_LOCO_CRANE].cur_value;
-            }
-
             loco_crane[cab_idx]->setHandlePosition(pos);
         }
         else
@@ -126,17 +104,7 @@ void CHS2T::stepControls(const double& t, const double& dt)
             epk[cab_idx]->insertKey(vc_inputs.getBool(cab_idx, IO_EPK_KEY_PRESENCE));
         }
 
-        if (control_signals.analogSignal[CS_RBS].is_active)
-        {
-            if (static_cast<bool>(control_signals.analogSignal[CS_RBS].cur_value))
-                rb[cab_idx][RBS].set();
-            else
-                rb[cab_idx][RBS].reset();
-        }
-        else
-        {
-            applyButton(rb[cab_idx][RBS], IO_RBS);
-        }
+        applyButton(rb[cab_idx][RBS], IO_RBS);
         applyButton(rb[cab_idx][RB1], IO_RB1);
         applyButton(rb[cab_idx][RBP], IO_RBP);
 

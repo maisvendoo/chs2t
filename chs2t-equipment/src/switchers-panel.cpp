@@ -1,6 +1,4 @@
 #include    "switchers-panel.h"
-#include    "hardware-signals.h"
-
 #include    <cmath>
 #include    <array>
 #include    <vehicle-control-signals-container.h>
@@ -51,9 +49,9 @@ CHS2tSwitchers::~CHS2tSwitchers()
 //------------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------------
-void CHS2tSwitchers::setControl(std::set<std::uint16_t> *keys, control_signals_t *control_signals)
+void CHS2tSwitchers::setControl(std::set<std::uint16_t> *keys)
 {
-    Device::setControl(keys, control_signals);
+    Device::setControl(keys);
     for (auto& switcher : switchers)
     {
         switcher.setControl(pressed_keys);
@@ -324,27 +322,6 @@ void CHS2tSwitchers::step(double t, double dt)
         {
             switchers[idx].step(t, dt);
         }
-    }
-
-    if (control_signals)
-    {
-        auto setExternalSwitcher = [](Switcher& sw, signal_t& signal)
-        {
-            if (signal.is_active)
-            {
-                sw.setInitPosition(std::uint16_t(signal.cur_value - 1));
-            }
-        };
-        // Верхняя половина приборной панели
-        setExternalSwitcher(switchers[EPB], control_signals->analogSignal[SWP1_EPT]);
-        setExternalSwitcher(switchers[COMPR_1], control_signals->analogSignal[SWP1_MK1]);
-        setExternalSwitcher(switchers[PANT_FWD], control_signals->analogSignal[SWP1_TP1]);
-        setExternalSwitcher(switchers[FAST_SW], control_signals->analogSignal[SWP1_BV]);
-        // Нижняя половина панели
-        setExternalSwitcher(switchers[FANS], control_signals->analogSignal[SWP2_MV]);
-        setExternalSwitcher(switchers[COMPR_2], control_signals->analogSignal[SWP2_MK2]);
-        setExternalSwitcher(switchers[PANT_BWD], control_signals->analogSignal[SWP1_TP2]);
-        setExternalSwitcher(switchers[BLINDS], control_signals->analogSignal[SWP1_VK]);
     }
 }
 
