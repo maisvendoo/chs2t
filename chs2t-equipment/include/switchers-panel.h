@@ -155,12 +155,6 @@ private:
     static constexpr std::uint8_t locked_idx[] = {EPB, COMPR_1, PANT_FWD, FAST_SW, FANS, COMPR_2, PANT_BWD, BLINDS};
     static constexpr std::uint8_t no_locked_idx[] = {CAB_LIGHT, BUFLIGHT_L, BUFLIGHT_R, SPOTLIGHT, EDT};
 
-    /// Управляющая клавиша ключа
-    std::uint16_t key_symbol = KEY_Undefined;
-
-    /// Предыдущее состояние управляющей клавиши
-    bool prev_key = false;
-
     /// Разрешение установить ключ (для реализации одного ключа на несколько кабин)
     bool is_key_allowed = true;
 

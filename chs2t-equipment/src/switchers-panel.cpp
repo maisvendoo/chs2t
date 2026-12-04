@@ -249,41 +249,6 @@ void CHS2tSwitchers::step(double t, double dt)
         }
     }
 
-    // Клавиатурное управление ключом (запасной путь)
-    if (!key_io && pressed_keys && getKeyState(*pressed_keys, key_symbol))
-    {
-        // Управляем новым нажатием на клавишу
-        if (!prev_key)
-        {
-            prev_key = true; // Запоминаем, что клавиша нажата
-
-            // Alt - вставляем/извлекаем ключ
-            if (isModifier(*pressed_keys, MODIFIER_Alt))
-            {
-                insertKey(!isKey());
-                return;
-            }
-
-            // Ctrl - отключаем ключ
-            if (isModifier(*pressed_keys, MODIFIER_Control))
-            {
-                setKeyOn(false);
-                return;
-            }
-
-            // Shift - включаем ключ
-            if (isModifier(*pressed_keys, MODIFIER_Shift))
-            {
-                setKeyOn(true);
-                return;
-            }
-        }
-    }
-    else
-    {
-        prev_key = false; // Запоминаем, что клавиша отпущена
-    }
-
     // Применение позиций тумблеров из IOController;
     // возвращает true, если позиция назначена из сигнала
     auto applyIO = [this](std::size_t idx) -> bool
@@ -330,7 +295,6 @@ void CHS2tSwitchers::step(double t, double dt)
 //------------------------------------------------------------------------------
 void CHS2tSwitchers::initControl()
 {
-    key_symbol = KEY_Y;
 
     switchers[EPB].setNumPositions(EPB_NUM);
     switchers[EPB].setKeySymbolIncrease(KEY_V);

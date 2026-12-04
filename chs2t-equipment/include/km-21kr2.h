@@ -98,10 +98,6 @@ private:
     /// Вдавленное состояние контроллера для управления ослаблением поля
     bool ref_height_for_field_weak = false;
 
-    /// Предыдущее состояние управляющих клавиш
-    bool old_key_state_fwd_or_bwd = false;
-    bool old_key_state_inc_or_dec = false;
-
     /// Положение реверсивной рукоятки
     std::int8_t reverseState = 0;
 

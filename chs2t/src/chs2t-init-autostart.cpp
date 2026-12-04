@@ -59,11 +59,6 @@ bool CHS2T::initAutostartProgram(int cab_autostart_request)
     initClientInputSignal(cab, IO_EPK_KEY_TURN,     epk[cab]->isKeyOn() ? 1.0f : 0.0f);
     initClientInputSignal(cab, IO_EPK_KEY_PRESENCE, epk[cab]->isKey() ? 1.0f : 0.0f);
 
-    km21KR2[CAB1].setControl();
-    km21KR2[CAB2].setControl();
-    epk[CAB1]->setControl();
-    epk[CAB2]->setControl();
-
     // Отцепляем IOController на время программы, чтобы он не боролся с шагами
     sw_panel[CAB1].setIOControl(nullptr, 0);
     sw_panel[CAB2].setIOControl(nullptr, 0);
@@ -180,13 +175,6 @@ void CHS2T::slotAutostart()
 
     // Переводим реверс вперед
     km21KR2[autostart_cab].setReversHandlePos(1);
-
-    sw_panel[CAB1].setControl(&pressed_keys_by_cabine[CAB1]);
-    sw_panel[CAB2].setControl(&pressed_keys_by_cabine[CAB2]);
-    km21KR2[CAB1].setControl(&pressed_keys_by_cabine[CAB1]);
-    km21KR2[CAB2].setControl(&pressed_keys_by_cabine[CAB2]);
-    epk[CAB1]->setControl(&pressed_keys_by_cabine[CAB1]);
-    epk[CAB2]->setControl(&pressed_keys_by_cabine[CAB2]);
 
     // Возвращаем управление IOController
     sw_panel[CAB1].setIOControl(&vc_inputs, CAB1);

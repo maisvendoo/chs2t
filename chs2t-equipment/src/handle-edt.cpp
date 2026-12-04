@@ -4,8 +4,6 @@
 //
 //------------------------------------------------------------------------------
 HandleEDT::HandleEDT(QObject *parent) : Device(parent)
-  , brakeKey(0)
-  , releaseKey(0)
   , pos(POS_RELEASE)
   , pos_ref(pos)
   , control_signal(0.0)
@@ -77,36 +75,6 @@ void HandleEDT::load_config(CfgReader &cfg)
         QString coeff = QString("K%1").arg(i);
         cfg.getDouble(secName, coeff, K[i]);
     }
-}
-
-//------------------------------------------------------------------------------
-//
-//------------------------------------------------------------------------------
-void HandleEDT::stepKeysControl(double t, double dt)
-{
-    (void) t;
-    (void) dt;
-
-    if (getKeyState(pressed_keys, brakeKey))
-    {
-        pos_ref = POS_BRAKE;
-    }
-    else
-    {
-        if (getKeyState(pressed_keys, releaseKey))
-        {
-            pos_ref = POS_RELEASE;
-        }
-        else
-        {
-            if (pos == POS_BRAKE)
-                pos_ref = POS_HOLD;
-            else
-                pos_ref = pos;
-        }
-    }
-
-    motionTimer.step(t, dt);
 }
 
 //------------------------------------------------------------------------------

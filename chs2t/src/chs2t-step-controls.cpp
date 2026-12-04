@@ -63,7 +63,7 @@ void CHS2T::stepControls(const double& t, const double& dt)
 
         sw_panel[cab_idx].step(t, dt);
 
-        auto applyButton = [&](TriggerControl &btn, uint16_t io_id)
+        auto setButton = [&](TriggerControl &btn, uint16_t io_id)
         {
             if (vc_inputs.contains(cab_idx, io_id))
             {
@@ -72,15 +72,13 @@ void CHS2T::stepControls(const double& t, const double& dt)
                 else
                     btn.reset();
             }
-            else
-                btn.step();
         };
 
-        applyButton(button_svistok[cab_idx], IO_SVISTOK);
-        applyButton(button_tifon[cab_idx], IO_TIFON);
-        applyButton(button_sand[cab_idx], IO_SAND);
-        applyButton(button_loco_release[cab_idx], IO_LOCO_RELEASE);
-        applyButton(button_sbros_cpc[cab_idx], IO_SBROS_CPC);
+        setButton(button_svistok[cab_idx], IO_SVISTOK);
+        setButton(button_tifon[cab_idx], IO_TIFON);
+        setButton(button_sand[cab_idx], IO_SAND);
+        setButton(button_loco_release[cab_idx], IO_LOCO_RELEASE);
+        setButton(button_sbros_cpc[cab_idx], IO_SBROS_CPC);
 
         // Проброс состояния кнопок в устройства (как в ВЛ60)
         horn[cab_idx]->setSvistokOn(button_svistok[cab_idx].getState());
@@ -96,9 +94,9 @@ void CHS2T::stepControls(const double& t, const double& dt)
             epk[cab_idx]->insertKey(vc_inputs.getBool(cab_idx, IO_EPK_KEY_PRESENCE));
         }
 
-        applyButton(rb[cab_idx][RBS], IO_RBS);
-        applyButton(rb[cab_idx][RB1], IO_RB1);
-        applyButton(rb[cab_idx][RBP], IO_RBP);
+        setButton(rb[cab_idx][RBS], IO_RBS);
+        setButton(rb[cab_idx][RB1], IO_RB1);
+        setButton(rb[cab_idx][RBP], IO_RBP);
 
         if (vc_inputs.contains(cab_idx, IO_SHUNTING_MODE))
         {
@@ -107,8 +105,6 @@ void CHS2T::stepControls(const double& t, const double& dt)
             else
                 shunting_mode_switcher[cab_idx].reset();
         }
-        else
-            shunting_mode_switcher[cab_idx].step();
 
         if (vc_inputs.contains(cab_idx, IO_AUTOPILOT))
         {
@@ -117,8 +113,6 @@ void CHS2T::stepControls(const double& t, const double& dt)
             else
                 autopilot_switcher[cab_idx].reset();
         }
-        else
-            autopilot_switcher[cab_idx].step();
 
         if (vc_inputs.contains(cab_idx, IO_EDT_HANDLE))
         {
