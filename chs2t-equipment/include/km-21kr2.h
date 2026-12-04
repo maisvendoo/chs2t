@@ -3,7 +3,6 @@
 
 #include "device.h"
 #include "km-21kr2-state.h"
-#include  "hardware-signals.h"
 
 class       VehiclesControlSignalsContainer;
 
@@ -89,10 +88,6 @@ private:
     void ode_system(const state_vector_t &Y, state_vector_t &dYdt, double t);
 
     void stepKeysControl(double t, double dt);
-
-    void stepExternalControl(double t, double dt);
-
-    void connectSignals(ControllerSignals cs, bool &k);
 
     /// Разрешение установить реверсивку (для реализации одной рукоятки на несколько кабин)
     bool is_reverse_handle_allowed = true;

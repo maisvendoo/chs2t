@@ -95,7 +95,7 @@ void CHS2T::initControl(const QString &modules_dir, const QString &custom_cfg_di
         epk[cab_idx]->setControl(&pressed_keys_by_cabine[cab_idx]);
 
         // Контроллер машиниста
-        km21KR2[cab_idx].setControl(&pressed_keys_by_cabine[cab_idx]/*, (cab_idx == CAB1) ? &control_signals : nullptr*/);
+        km21KR2[cab_idx].setControl(&pressed_keys_by_cabine[cab_idx]);
         km21KR2[cab_idx].setIOControl(&vc_inputs, cab_idx);
 
         // Панель переключателей

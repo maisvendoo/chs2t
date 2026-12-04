@@ -542,34 +542,3 @@ void Km21KR2::stepKeysControl(double t, double dt)
     }
     }
 }
-
-//------------------------------------------------------------------------------
-//
-//------------------------------------------------------------------------------
-void Km21KR2::stepExternalControl(double t, double dt)
-{
-    (void) t;
-    (void) dt;
-
-    if (!control_signals)
-        return;
-
-    /*connectSignals(KM_K01, k01);
-    connectSignals(KM_K02, k02);
-    connectSignals(KM_K21, k21);
-    connectSignals(KM_K22, k22);
-    connectSignals(KM_K23, k23);
-    connectSignals(KM_K25, k25);
-    connectSignals(KM_K31, k31);
-    connectSignals(KM_K32, k32);
-    connectSignals(KM_K33, k33);*/
-}
-
-//------------------------------------------------------------------------------
-//
-//------------------------------------------------------------------------------
-void Km21KR2::connectSignals(ControllerSignals cs, bool &k)
-{
-    if (control_signals->analogSignal[cs].is_active)
-        k = static_cast<bool>(control_signals->analogSignal[cs].cur_value);
-}
