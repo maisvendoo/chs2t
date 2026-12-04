@@ -461,8 +461,6 @@ private:
     void process(const simulator_time_t& t, const double& dt) override;
 
     /// Управление
-    void keyProcess(const simulator_time_t& t, const double& dt);
-
     void stepControls(const double& t, const double& dt);
 
     /// Отладочная строка
