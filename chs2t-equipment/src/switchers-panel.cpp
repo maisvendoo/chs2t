@@ -49,7 +49,7 @@ CHS2tSwitchers::~CHS2tSwitchers()
 //------------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------------
-void CHS2tSwitchers::setControl(std::set<std::uint16_t> *keys)
+void CHS2tSwitchers::setControl(std::set<std::uint16_t> *keys, control_signals_t * /*control_signals*/)
 {
     Device::setControl(keys);
     for (auto& switcher : switchers)

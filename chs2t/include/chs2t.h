@@ -16,6 +16,7 @@
 #include    <vehicle.h>
 #include    <datetime.h>
 
+#include    "hardware-signals.h"
 #include    "switchers-panel.h"
 #include    "km-21kr2.h"
 

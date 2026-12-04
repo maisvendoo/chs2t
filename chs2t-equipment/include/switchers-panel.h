@@ -93,7 +93,8 @@ public:
 
     ~CHS2tSwitchers() override;
 
-    void setControl(std::set<std::uint16_t>* keys = nullptr) override;
+    void setControl(std::set<std::uint16_t>* keys = nullptr,
+                    control_signals_t* /*control_signals*/ = nullptr) override;
 
     /// Задать источник сигналов IOController и индекс кабины панели
     void setIOControl(const VehiclesControlSignalsContainer *inputs, size_t cab_idx);
