@@ -53,20 +53,12 @@ void CHS2T::stepControls(const double& t, const double& dt)
             int brake_crane_pos = static_cast<int>(std::lround(vc_inputs.getValue(cab_idx, IO_CRANE_395)));
             brake_crane[cab_idx]->setHandlePosition(brake_crane_pos);
         }
-        else
-        {
-            brake_crane[cab_idx]->setControl(&pressed_keys_by_cabine[cab_idx]);
-        }
 
         if (vc_inputs.contains(cab_idx, IO_CRANE_254))
         {
             double pos = vc_inputs.getValue(cab_idx, IO_CRANE_254);
             loco_crane[cab_idx]->release(false);
             loco_crane[cab_idx]->setHandlePosition(pos);
-        }
-        else
-        {
-            loco_crane[cab_idx]->setControl(&pressed_keys_by_cabine[cab_idx]);
         }
 
         sw_panel[cab_idx].step(t, dt);
