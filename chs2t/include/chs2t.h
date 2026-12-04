@@ -16,7 +16,6 @@
 #include    <vehicle.h>
 #include    <datetime.h>
 
-#include    "hardware-signals.h"
 #include    "switchers-panel.h"
 #include    "km-21kr2.h"
 
@@ -472,9 +471,6 @@ private:
     /// Сигналы для озвучки
     void soundsOutput(const simulator_time_t& t, const double& dt);
     float motorSoundSignal();
-
-    /// Вывод данных на внешние СОИ
-    void hardwareOutput();
 
 
     /// Предварительные расчёты перед симуляцией
